@@ -1,0 +1,116 @@
+---
+import Band from '../components/layout/Band.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema } from '../lib/schema';
+import { CONTACT, SITE } from '../site';
+
+const breadcrumbs = [
+  { name: 'Strona główna', href: '/' },
+  { name: 'Polityka prywatności', href: '/polityka-prywatnosci' },
+] as const;
+---
+
+<BaseLayout
+  title={`Polityka prywatności | ${SITE.name}`}
+  description="Informacje o przetwarzaniu danych osobowych (RODO), tajemnicy zawodowej, formularzu kontaktowym i plikach cookies w serwisie terapiaspokojnie.pl."
+  jsonLd={[buildBreadcrumbSchema(breadcrumbs)]}
+>
+  <Band surface="white" container="article" innerClass="py-12 lg:py-20">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <h1 class="mt-4 font-display text-[32px] leading-[1.25] font-semibold text-prod-ink lg:text-[48px]">
+      Polityka prywatności
+    </h1>
+
+    <p class="mt-4 text-sm text-prod-muted">Ostatnia aktualizacja: listopad 2026</p>
+
+    <article class="article-prose mt-10">
+      <h2>1. Administrator danych osobowych</h2>
+      <p>
+        Administratorem danych osobowych przetwarzanych w związku z korzystaniem ze strony{" "}
+        <strong>terapiaspokojnie.pl</strong> jest <strong>Katarzyna Kozioł</strong>, prowadząca
+        praktykę psychologiczną i psychoterapeutyczną „Spokojnie”.
+      </p>
+      {/* TODO(właściciel): uzupełnić pełne dane rejestrowe działalności (nazwa firmy, adres, NIP) przed przełączeniem domeny */}
+      <p>
+        Dane kontaktowe administratora:{" "}
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, tel.{" "}
+        <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.
+      </p>
+
+      <h2>2. Zakres i cel przetwarzania danych</h2>
+      <p>Dane osobowe przekazywane dobrowolnie przez użytkowników przetwarzane są wyłącznie w celu:</p>
+      <ul>
+        <li>
+          udzielenia odpowiedzi na zapytanie przesłane przez formularz kontaktowy, pocztę e-mail,
+          telefon lub komunikator WhatsApp (art. 6 ust. 1 lit. b oraz lit. f RODO),
+        </li>
+        <li>
+          umówienia oraz realizacji sesji psychoterapii online, konsultacji psychologicznych,
+          rodzicielskich, dla par lub coachingu (art. 6 ust. 1 lit. b oraz – w zakresie danych o
+          zdrowiu – art. 9 ust. 2 lit. a i h RODO),
+        </li>
+        <li>
+          wystawienia faktury i realizacji obowiązków księgowo-podatkowych, jeśli użytkownik
+          korzysta z odpłatnych usług (art. 6 ust. 1 lit. c RODO).
+        </li>
+      </ul>
+      <p>
+        Przesyłając wiadomość przez formularz kontaktowy lub e-mail, nie musisz opisywać
+        szczegółowych danych wrażliwych na temat swojego zdrowia — wystarczy krótka informacja o
+        formie wsparcia, która Cię interesuje, oraz preferowanych terminach.
+      </p>
+
+      <h2>3. Poufność i tajemnica zawodowa</h2>
+      <p>
+        Wszystkie informacje przekazywane podczas kontaktu oraz sesji terapeutycznych objęte są
+        tajemnicą zawodową zgodną z Kodeksem Etycznym Psychologa Polskiego Towarzystwa
+        Psychologicznego oraz zasadami etycznymi wykonywania zawodu psychoterapeuty.
+      </p>
+
+      <h2>4. Odbiorcy danych i narzędzia zewnętrzne</h2>
+      <p>
+        Dane nie są sprzedawane ani udostępniane podmiotom trzecim w celach marketingowych. W
+        zakresie niezbędnym do obsługi strony i komunikacji mogą być przetwarzane przez zaufanych
+        dostawców infrastruktury:
+      </p>
+      <ul>
+        <li>hosting statycznej strony internetowej (Cloudflare Pages),</li>
+        <li>dostawcę poczty elektronicznej obsługującej adres {CONTACT.email},</li>
+        <li>
+          Google Meet — w przypadku umówionych sesji wideokonsultacyjnych online (link do spotkania
+          przekazywany jest indywidualnie drogą mailową),
+        </li>
+        <li>WhatsApp — wyłącznie wtedy, gdy sam/a wybierzesz ten kanał kontaktu.</li>
+      </ul>
+
+      <h2>5. Okres przechowywania danych</h2>
+      <p>
+        Korespondencja z zapytań przed rozpoczęciem współpracy przechowywana jest przez czas
+        niezbędny do udzielenia odpowiedzi i ustalenia terminu, a następnie usuwana. Dane związane z
+        wystawianiem faktur przechowywane są przez okres wymagany przepisami prawa podatkowego.
+      </p>
+
+      <h2>6. Prawa osoby, której dane dotyczą</h2>
+      <p>Masz prawo do:</p>
+      <ul>
+        <li>dostępu do swoich danych osobowych oraz otrzymania ich kopii,</li>
+        <li>sprostowania (poprawienia) danych,</li>
+        <li>usunięcia danych lub ograniczenia ich przetwarzania,</li>
+        <li>wniesienia sprzeciwu wobec przetwarzania oraz przenoszenia danych,</li>
+        <li>cofnięcia zgody w dowolnym momencie (bez wpływu na zgodność wcześniejszego przetwarzania),</li>
+        <li>
+          wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO), jeśli uznasz, że
+          przetwarzanie narusza przepisy RODO.
+        </li>
+      </ul>
+
+      <h2>7. Pliki cookies i analityka</h2>
+      <p>
+        Strona <strong>terapiaspokojnie.pl</strong> jest statycznym serwisem informacyjnym i nie
+        korzysta z reklamowych ani śledzących plików cookies podmiotów trzecich.
+      </p>
+    </article>
+  </Band>
+</BaseLayout>

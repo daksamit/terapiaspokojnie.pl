@@ -1,0 +1,274 @@
+---
+import { getImage } from 'astro:assets';
+
+import { SITE_MEDIA } from '../assets/media';
+import ActionButton from '../components/layout/ActionButton.astro';
+import Band from '../components/layout/Band.astro';
+import BlogGrid from '../components/layout/BlogGrid.astro';
+import ContactFormBand from '../components/layout/ContactFormBand.astro';
+import CtaBand from '../components/layout/CtaBand.astro';
+import FaqBand from '../components/layout/FaqBand.astro';
+import HeroBand from '../components/layout/HeroBand.astro';
+import ServiceGrid, { type ServiceHighlight, type ServiceItem } from '../components/layout/ServiceGrid.astro';
+import SplitSection from '../components/layout/SplitSection.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildFaqSchema, buildSiteGraph } from '../lib/schema';
+import { BLOG_POSTS, CONTACT, FAQ_ITEMS, SITE } from '../site';
+
+const portraitAsset = await getImage({ src: SITE_MEDIA.portrait, width: 800, format: 'jpeg', quality: 84 });
+const portraitUrl = new URL(portraitAsset.src, SITE.url).href;
+
+const services: readonly ServiceItem[] = [
+  {
+    title: 'Psychoterapia indywidualna CBT',
+    description: 'Regularne, 50-minutowe sesje w nurcie poznawczo-behawioralnym dla osób dorosłych online.',
+    price: '170 zł / 50 min',
+    href: '/cennik-psychoterapii',
+    image: SITE_MEDIA.serviceIndywidualna,
+    imageAlt: 'Osoba uczestnicząca w sesji psychoterapii indywidualnej CBT online przy laptopie',
+  },
+  {
+    title: 'Wsparcie psychologiczne',
+    description: 'Jednorazowe lub krótkoterminowe spotkania w trudnych emocjach, stresie i zmianach życiowych.',
+    price: '170 zł / 50 min',
+    href: '/cennik-psychoterapii',
+    image: SITE_MEDIA.serviceWsparcie,
+    imageAlt: 'Spokojne wsparcie psychologiczne online w codziennych trudnościach',
+  },
+  {
+    title: 'Konsultacje rodzicielskie',
+    description: 'Wsparcie dla rodziców dzieci w wieku przedszkolnym i wczesnoszkolnym w trudnościach wychowawczych.',
+    price: '200 zł / 50 min',
+    href: '/cennik-psychoterapii',
+    image: SITE_MEDIA.serviceRodzicielskie,
+    imageAlt: 'Rodzice podczas konsultacji psychologicznej online',
+  },
+];
+
+const additionalOffers: readonly ServiceHighlight[] = [
+  {
+    title: 'Spotkanie wstępne online (25 minut)',
+    description: 'Krótkie spotkanie zapoznawcze, określenie potrzeb i możliwości dalszej współpracy.',
+    price: '100 zł',
+  },
+  {
+    title: 'Coaching psychologiczny / coaching ADHD',
+    description: 'Praktyczna praca nad organizacją, planowaniem, prokrastynacją i regulacją emocji (CBT/ACT).',
+    price: '170 zł / 50 min',
+  },
+  {
+    title: 'Konsultacja dla par',
+    description: 'Krótkoterminowe spotkania ukierunkowane na komunikację, relację i rozwiązywanie konfliktów.',
+    price: '200 zł / 50 min',
+  },
+];
+
+const helpTopics = [
+  {
+    title: 'Lęk i nadmierne zamartwianie się',
+    description: 'Uporczywe myśli, napięcie emocjonalne, poczucie ciągłego niepokoju i trudność z odpoczynkiem.',
+  },
+  {
+    title: 'Obniżony nastrój i smutek',
+    description: 'Spadek energii, utrata radości, poczucie przytłoczenia lub utraty kontaktu z tym, co ważne.',
+  },
+  {
+    title: 'Przewlekły stres i przeciążenie',
+    description: 'Trudność w radzeniu sobie z wymaganiami dnia codziennego, zmianami życiowymi i kryzysami.',
+  },
+  {
+    title: 'Niska samoocena i relacje',
+    description: 'Surowy wewnętrzny krytyk, powtarzające się schematy w relacjach oraz stawianie granic.',
+  },
+  {
+    title: 'Objawy ADHD u dorosłych',
+    description: 'Wsparcie w organizacji, strukturze dnia, prokrastynacji i codziennym funkcjonowaniu.',
+  },
+  {
+    title: 'Wyzwania rodzicielskie',
+    description: 'Bezradność wobec trudnych zachowań i emocji dziecka w wieku przedszkolnym i wczesnoszkolnym.',
+  },
+] as const;
+
+const firstSessionSteps = [
+  {
+    step: '1',
+    title: 'Wybór formy i terminu',
+    description:
+      'Napisz przez formularz, e-mail lub WhatsApp. Możesz umówić 50-minutową konsultację albo krótsze, 25-minutowe spotkanie wstępne.',
+  },
+  {
+    step: '2',
+    title: 'Link do Google Meet na e-mail',
+    description:
+      'Przed spotkaniem otrzymasz indywidualny link do bezpiecznej rozmowy wideo — łączysz się wygodnie z domu, z Polski lub zagranicy.',
+  },
+  {
+    step: '3',
+    title: 'Rozmowa w Twoim tempie',
+    description:
+      'Nie musisz się przygotowywać ani wiedzieć, od czego zacząć. Pierwsze spotkanie ma charakter zapoznawczy i nie jest zobowiązujące.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  jsonLd={[buildSiteGraph(portraitUrl), buildFaqSchema(FAQ_ITEMS)]}
+>
+  {/* 1. Pasmo Hero */}
+  <HeroBand
+    brandTitle={SITE.name}
+    heading="Psychoterapia poznawczo-behawioralna (CBT) online"
+    lead="Profesjonalna pomoc psychologiczna i terapia oparta na dowodach naukowych — w komfortowym otoczeniu, z Polski i z zagranicy."
+    ctaLabel="Umów się teraz"
+    ctaHref="/#zapiszsi"
+    tagline="Zaufaj terapii popartej dowodami naukowymi"
+    backgroundImage={SITE_MEDIA.heroBg}
+  />
+
+  {/* 2. Dwukolumnowe pasmo O mnie */}
+  <SplitSection
+    variant="home"
+    heading="O mnie"
+    ctaLabel="Dowiedz się więcej"
+    ctaHref="/o-mnie-psychoterapia-online"
+    image={SITE_MEDIA.portrait}
+    imageAlt="mgr Katarzyna Kozioł – psychoterapeutka CBT online"
+  >
+    <p>
+      Nazywam się Katarzyna Kozioł. Jestem psycholożką i psychoterapeutką w trakcie szkolenia
+      poznawczo-behawioralnego rekomendowanego przez PTTPB (III rok). Wspieram osoby, które zmagają
+      się z lękiem, stresem, smutkiem, przeciążeniem lub czują, że straciły kontakt z tym, co dla
+      nich ważne. W pracy korzystam głównie z podejścia poznawczo-behawioralnego, narzędzi terapii
+      ACT, DBT oraz terapii schematów. Towarzyszę z uważnością i empatią – tak, by wspólnie z
+      klientem przyjrzeć się schematom, emocjom i myślom, które wpływają na jego codzienne życie.
+      Pomagam również rodzicom dzieci w wieku przedszkolnym i wczesnoszkolnym.
+    </p>
+    <ul class="mt-4 space-y-1.5 text-sm text-prod-muted">
+      <li>• Szkolenie 4-letnie CBT (Tercognitiva, rekomendowane przez PTTPB)</li>
+      <li>• Doświadczenie kliniczne: OIK, OZSS, poradnia psychologiczno-pedagogiczna</li>
+      <li>• Tajemnica zawodowa zgodnie z Kodeksem Etycznym Psychologa PTP</li>
+    </ul>
+  </SplitSection>
+
+  {/* 3. Jak mogę Ci pomóc? 3-kolumnowe pasmo miętowe + dodatkowe formy wsparcia */}
+  <ServiceGrid
+    heading="Jak mogę Ci pomóc?"
+    lead="Oferuję psychoterapię online w nurcie poznawczo-behawioralnym dla dorosłych, wsparcie psychologiczne, konsultacje rodzicielskie, konsultacje dla par oraz coaching ADHD."
+    items={services}
+    highlights={additionalOffers}
+    ctaLabel="Zobacz pełny cennik"
+    ctaHref="/cennik-psychoterapii"
+  />
+
+  {/* 4. Z czym możesz przyjść? (sekcja semantyczna skupiona na objawach) */}
+  <Band surface="white" innerClass="py-14 lg:py-20">
+    <div class="mx-auto max-w-[660px] text-center">
+      <h2 class="font-display text-[32px] leading-[1.3] font-semibold text-prod-ink lg:text-[42px]">
+        Z czym możesz przyjść?
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-prod-muted">
+        Nie musisz znać nazw nurtów terapeutycznych ani mieć gotowego planu. Wystarczy, że czujesz,
+        iż potrzebujesz spokojnej przestrzeni do rozmowy i konkretnego wsparcia.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        helpTopics.map((topic) => (
+          <div class="rounded-media border border-sand-200 bg-surface-cream/75 p-6">
+            <h3 class="font-display text-lg leading-[1.3] font-semibold text-prod-ink">{topic.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-prod-muted">{topic.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Band>
+
+  {/* 5. Jak wygląda pierwsze spotkanie? (3-etapowe pasmo obniżające lęk) */}
+  <Band surface="mint" innerClass="py-14 lg:py-20">
+    <div class="mx-auto max-w-[660px] text-center">
+      <h2 class="font-display text-[32px] leading-[1.3] font-semibold text-prod-ink lg:text-[42px]">
+        Jak wygląda pierwsze spotkanie?
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-prod-muted">
+        Wiem, że pierwsza wizyta bywa źródłem stresu. Proces umawiania i pierwszego spotkania jest
+        prosty i przejrzysty.
+      </p>
+    </div>
+
+    <ol class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        firstSessionSteps.map((item) => (
+          <li class="rounded-media border border-sand-200/80 bg-surface-white p-6">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sage-600 font-display text-sm font-semibold text-surface-white">
+              {item.step}
+            </span>
+            <h3 class="mt-4 font-display text-lg leading-[1.3] font-semibold text-prod-ink">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-prod-muted">{item.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <ActionButton href="/#zapiszsi" variant="primary">
+        Umów spotkanie
+      </ActionButton>
+      <ActionButton href="/jak-wyglada-pierwsza-sesja-terapii-cbt-online-czego-sie-spodziewac" variant="outline-light">
+        Czytaj więcej o pierwszej sesji
+      </ActionButton>
+    </div>
+  </Band>
+
+  {/* 6. Zapisz się na sesję — pasmo formularza inline (#zapiszsi) */}
+  <ContactFormBand id="zapiszsi" variant="inline" heading="Zapisz się na sesję" />
+
+  {/* 7. Pasmo FAQ */}
+  <FaqBand
+    id="faq"
+    surface="mint"
+    heading="Najczęstsze pytania"
+    lead="Praktyczne informacje o przebiegu spotkań online, płatnościach i pierwszych krokach."
+    items={FAQ_ITEMS}
+  />
+
+  {/* 8. Z bloga — pasmo podglądu wpisów (linkowanie wewnętrzne do artykułów) */}
+  <BlogGrid
+    posts={BLOG_POSTS}
+    heading="Z bloga"
+    headingLevel="h2"
+    lead="Spokojne, oparte na praktyce artykuły o terapii CBT online, pierwszym spotkaniu i wyborze terapeuty."
+    columns={3}
+    surface="white"
+    ctaLabel="Wszystkie artykuły"
+    ctaHref="/blog-psychoterapia"
+  />
+
+  {/* 9. Rezerwacja sesji — ciemnozielone pasmo CTA */}
+  <CtaBand heading="Rezerwacja sesji" alignBody="left" mutedBody={true}>
+    <p>
+      Jeśli chcesz zarezerwować sesję lub dowiedzieć się więcej o możliwościach współpracy, jest to
+      możliwe poprzez{" "}
+      <a href="/#zapiszsi" class="text-surface-white underline decoration-surface-white/70 underline-offset-4 hover:decoration-surface-white">
+        formularz kontaktowy
+      </a>
+      , adres{" "}
+      <a href={`mailto:${CONTACT.email}`} class="text-surface-white underline decoration-surface-white/70 underline-offset-4 hover:decoration-surface-white">
+        e-mail
+      </a>{" "}
+      oraz przez{" "}
+      <a
+        href={CONTACT.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-surface-white underline decoration-surface-white/70 underline-offset-4 hover:decoration-surface-white"
+      >
+        WhatsApp
+      </a>.
+    </p>
+    <p>Zapraszam do kontaktu!</p>
+  </CtaBand>
+</BaseLayout>

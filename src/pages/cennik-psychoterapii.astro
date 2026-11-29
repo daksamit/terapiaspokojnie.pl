@@ -1,0 +1,38 @@
+---
+import CtaBand from '../components/layout/CtaBand.astro';
+import PricingGrid from '../components/layout/PricingGrid.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, buildOfferCatalogSchema } from '../lib/schema';
+import { SERVICES_CATALOG } from '../site';
+
+const breadcrumbs = [
+  { name: 'Strona główna', href: '/' },
+  { name: 'Cennik', href: '/cennik-psychoterapii' },
+] as const;
+---
+
+<BaseLayout
+  title="Cennik psychoterapii CBT online | Spokojnie"
+  description="Sprawdź cennik terapii CBT online: spotkanie wstępne (25 min) 100 zł, sesja indywidualna i coaching ADHD 170 zł, konsultacje dla par i rodziców 200 zł."
+  jsonLd={[buildOfferCatalogSchema(), buildBreadcrumbSchema(breadcrumbs)]}
+>
+  {/* 1. Miętowe pasmo cennika 2x3 */}
+  <PricingGrid
+    breadcrumbs={breadcrumbs}
+    heading="Cennik psychoterapii online"
+    lead="Przejrzyste zasady i ceny spotkań online. Jeśli chcesz najpierw porozmawiać krócej i sprawdzić, czy ta forma pracy jest dla Ciebie, możesz zacząć od 25-minutowego spotkania wstępnego."
+    items={SERVICES_CATALOG}
+    footnote="Istnieje możliwość konsultacji niskopłatnych dla osób w trudnej sytuacji finansowej oraz studentów — najniższa cena za takie spotkanie to 100 zł, a liczba sesji niskopłatnych dla jednej osoby jest ograniczona. Zapraszam do kontaktu po więcej informacji."
+  />
+
+  {/* 2. Ciemnozielone pasmo rezerwacji sesji z CTA */}
+  <CtaBand
+    heading="Rezerwacja sesji"
+    alignBody="center"
+    ctaLabel="Zarezerwuj teraz"
+    ctaHref="/#zapiszsi"
+  >
+    <p>Zarezerwuj swoją sesję psychoterapeutyczną online.</p>
+    <p>Płatność możliwa jest przelewem lub przez BLIK. Wystawiam faktury.</p>
+  </CtaBand>
+</BaseLayout>

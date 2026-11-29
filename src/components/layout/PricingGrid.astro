@@ -1,0 +1,75 @@
+---
+import type { BreadcrumbItem } from '../../site';
+import Band from './Band.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+
+/**
+ * Pasmo cennika (`ai-YkDbny` na `/cennik-psychoterapii`), z opcjonalnymi
+ * okruszkami (breadcrumbs) i krótkim opisem wprowadzającym.
+ */
+export interface PricingItem {
+  title: string;
+  description: string;
+  price: string;
+}
+
+interface Props {
+  breadcrumbs?: readonly BreadcrumbItem[];
+  heading: string;
+  lead?: string;
+  items: readonly PricingItem[];
+  footnote?: string;
+}
+
+const { breadcrumbs, heading, lead, items, footnote } = Astro.props;
+---
+
+<Band surface="mint" innerClass="py-12 lg:py-20">
+  {
+    breadcrumbs && breadcrumbs.length > 0 && (
+      <div class="mb-6">
+        <Breadcrumbs items={breadcrumbs} align="center" />
+      </div>
+    )
+  }
+
+  <h1 class="text-center font-display text-[32px] leading-[1.3] font-semibold text-prod-ink lg:text-[48px]">
+    {heading}
+  </h1>
+
+  {
+    lead && (
+      <p class="mx-auto mt-4 max-w-[680px] text-center text-base leading-relaxed text-prod-muted">
+        {lead}
+      </p>
+    )
+  }
+
+  <div class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-x-10 lg:mt-16 lg:gap-x-[92px] lg:gap-y-5">
+    {
+      items.map((item) => (
+        <article class="flex min-h-[200px] flex-col items-center justify-between bg-surface-white px-6 py-8 text-center">
+          <div class="max-w-[440px]">
+            <h2 class="font-display text-lg leading-[1.3] font-semibold text-prod-ink">
+              {item.title}
+            </h2>
+            <p class="mt-3 text-base leading-normal text-prod-muted">
+              {item.description}
+            </p>
+          </div>
+          <p class="mt-5 text-lg leading-normal font-medium text-prod-ink">
+            {item.price}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    footnote && (
+      <p class="mx-auto mt-12 max-w-[920px] text-center text-sm leading-[1.45] text-prod-muted lg:mt-16">
+        {footnote}
+      </p>
+    )
+  }
+</Band>

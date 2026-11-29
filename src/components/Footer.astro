@@ -1,0 +1,98 @@
+---
+import { CONTACT } from '../site';
+
+const year = new Date().getFullYear();
+---
+
+{/* Stopka: pasmo obsidian (#07020D) z kremowym tekstem (#F7F4EA) i spokojnym akcentem zieleni (#8AC9A8 / #388762) */}
+<footer class="bg-surface-obsidian text-surface-cream">
+  <div
+    class="mx-auto grid min-h-[449px] w-full max-w-content grid-cols-1 gap-10 px-4 py-10 md:min-h-[392px] md:grid-cols-12 md:gap-6 md:px-10 md:py-16"
+  >
+    <div class="flex flex-col justify-between gap-8 md:col-span-7">
+      <div class="space-y-6">
+        <h2 class="font-display text-[20px] leading-[1.3] font-semibold text-surface-cream md:text-[26px]">
+          Kontakt
+        </h2>
+        <ul class="space-y-4 text-base leading-normal">
+          <li>
+            <a
+              href={CONTACT.phoneHref}
+              class="underline decoration-brand-primary-on-dark/65 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark"
+            >
+              {CONTACT.phone}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`mailto:${CONTACT.email}`}
+              class="underline decoration-brand-primary-on-dark/65 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark"
+            >
+              {CONTACT.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline decoration-brand-primary-on-dark/65 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark"
+            >
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="space-y-2 text-sm leading-[1.4] text-surface-cream/85">
+        <p>© {year} Spokojnie – Katarzyna Kozioł. Wszelkie prawa zastrzeżone.</p>
+        <p>
+          <a
+            href="/polityka-prywatnosci"
+            class="underline decoration-surface-cream/50 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark"
+          >
+            Polityka prywatności
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start justify-between gap-8 md:col-span-5 md:pl-8">
+      <div class="flex flex-col items-start gap-4">
+        <a
+          href="/blog-psychoterapia"
+          class="inline-flex min-h-[50px] min-w-[130px] items-center justify-center rounded-full border border-brand-primary-on-dark bg-transparent px-8 py-3 text-lg font-normal text-surface-cream transition-colors hover:border-brand-primary hover:bg-brand-primary hover:text-surface-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary-on-dark"
+        >
+          Blog
+        </a>
+        <a
+          href="/blog-psychoterapia"
+          class="text-base underline decoration-surface-cream/60 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark md:pl-11"
+        >
+          Gdy chcesz wiedzieć więcej
+        </a>
+      </div>
+
+      <nav aria-label="Linki w stopce" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-surface-cream/85">
+        <a
+          href="/o-mnie-psychoterapia-online"
+          class="underline decoration-surface-cream/45 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark"
+        >
+          O mnie
+        </a>
+        <a
+          href="/cennik-psychoterapii"
+          class="underline decoration-surface-cream/45 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark"
+        >
+          Cennik
+        </a>
+        <a
+          href="/#zapiszsi"
+          class="underline decoration-surface-cream/45 underline-offset-4 transition-colors hover:text-brand-primary-on-dark hover:decoration-brand-primary-on-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary-on-dark"
+        >
+          Umów sesję
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>

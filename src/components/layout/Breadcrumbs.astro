@@ -1,0 +1,37 @@
+---
+import type { BreadcrumbItem } from '../../site';
+
+interface Props {
+  items: readonly BreadcrumbItem[];
+  align?: 'left' | 'center';
+}
+
+const { items, align = 'left' } = Astro.props;
+---
+
+<nav aria-label="Ścieżka nawigacji" class="text-sm text-prod-muted">
+  <ol class:list={['flex flex-wrap items-center gap-x-2 gap-y-1', align === 'center' && 'justify-center']}>
+    {
+      items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="inline-flex items-center gap-2">
+            {index > 0 && <span aria-hidden="true">/</span>}
+            {isLast ? (
+              <span aria-current="page" class="text-prod-ink">
+                {item.name}
+              </span>
+            ) : (
+              <a
+                href={item.href}
+                class="underline decoration-prod-border underline-offset-4 transition-colors hover:text-prod-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              >
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

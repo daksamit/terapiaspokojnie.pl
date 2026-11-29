@@ -1,0 +1,137 @@
+---
+import { Picture } from 'astro:assets';
+
+import { BLOG_MEDIA } from '../../assets/media';
+import type { BlogPostMeta, BreadcrumbItem } from '../../site';
+import ActionButton from './ActionButton.astro';
+import Band from './Band.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+
+/**
+ * Pasmo listy wpisów blogowych używane zarówno na `/blog-psychoterapia` (pełny widok 2-kolumnowy z h1),
+ * jak i na stronie głównej (podgląd 3-kolumnowy z h2).
+ */
+interface Props {
+  posts: readonly BlogPostMeta[];
+  breadcrumbs?: readonly BreadcrumbItem[];
+  heading?: string;
+  headingLevel?: 'h1' | 'h2';
+  lead?: string;
+  columns?: 2 | 3;
+  surface?: 'white' | 'mint';
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  posts,
+  breadcrumbs,
+  heading = 'Blog o psychoterapii CBT',
+  headingLevel = 'h1',
+  lead,
+  columns = 2,
+  surface = 'white',
+  ctaLabel,
+  ctaHref,
+} = Astro.props;
+---
+
+<Band surface={surface} innerClass="py-12 lg:py-[60px]">
+  {
+    breadcrumbs && breadcrumbs.length > 0 && (
+      <div class="mb-6">
+        <Breadcrumbs items={breadcrumbs} align="center" />
+      </div>
+    )
+  }
+
+  <div class="mx-auto max-w-[680px] text-center">
+    {
+      headingLevel === 'h1' ? (
+        <h1 class="font-display text-[32px] leading-[1.25] font-semibold text-prod-ink lg:text-[48px]">
+          {heading}
+        </h1>
+      ) : (
+        <h2 class="font-display text-[32px] leading-[1.3] font-semibold text-prod-ink lg:text-[48px]">
+          {heading}
+        </h2>
+      )
+    }
+    {lead && <p class="mt-4 text-base leading-relaxed text-prod-muted">{lead}</p>}
+  </div>
+
+  <div class:list={['mt-10 grid grid-cols-1 gap-8', columns === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2']}>
+    {
+      posts.map((post, index) => {
+        const media = BLOG_MEDIA[post.slug];
+        return (
+          <article class="group flex flex-col overflow-hidden rounded-media border border-sand-200 bg-surface-white transition-colors hover:border-brand-primary">
+            <a
+              href={`/${post.slug}`}
+              class="flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+            >
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-cream">
+                {media && (
+                  <Picture
+                    src={media.cover}
+                    formats={['avif', 'webp']}
+                    widths={[400, 720, 1000]}
+                    sizes={columns === 3 ? '(min-width: 768px) 380px, 100vw' : '(min-width: 768px) 596px, 100vw'}
+                    quality={82}
+                    loading={headingLevel === 'h1' && index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    alt={post.coverAlt}
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                )}
+                {post.category && (
+                  <span class="absolute top-4 left-4 rounded-full bg-surface-cream/95 px-3 py-1 text-xs font-medium text-brand-primary-text backdrop-blur-xs">
+                    {post.category}
+                  </span>
+                )}
+              </div>
+
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-prod-muted">
+                  <span>{post.author}</span>
+                  <span aria-hidden="true">•</span>
+                  <time datetime={post.publishedAt}>{post.publishedLabel}</time>
+                  <span aria-hidden="true">•</span>
+                  <span>{post.minutesToRead} min czytania</span>
+                </div>
+
+                {headingLevel === 'h1' ? (
+                  <h2 class="mt-3 font-display text-2xl leading-[1.3] font-semibold text-prod-ink transition-colors group-hover:text-sage-700">
+                    {post.title}
+                  </h2>
+                ) : (
+                  <h3 class="mt-3 font-display text-xl leading-[1.3] font-semibold text-prod-ink transition-colors group-hover:text-sage-700">
+                    {post.title}
+                  </h3>
+                )}
+
+                <p class="mt-3 flex-1 text-base leading-normal text-prod-muted">
+                  {post.description}
+                </p>
+
+                <span class="mt-5 inline-flex items-center text-sm font-medium text-brand-primary-text underline decoration-brand-primary/50 underline-offset-4 group-hover:text-brand-primary group-hover:decoration-brand-primary">
+                  Czytaj artykuł
+                </span>
+              </div>
+            </a>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  {
+    ctaLabel && ctaHref && (
+      <div class="mt-10 flex justify-center">
+        <ActionButton href={ctaHref} variant="outline-light">
+          {ctaLabel}
+        </ActionButton>
+      </div>
+    )
+  }
+</Band>

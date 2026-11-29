@@ -1,0 +1,36 @@
+---
+import { SITE_MEDIA } from '../assets/media';
+import BlogGrid from '../components/layout/BlogGrid.astro';
+import ContactFormBand from '../components/layout/ContactFormBand.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBlogSchema, buildBreadcrumbSchema } from '../lib/schema';
+import { BLOG_POSTS } from '../site';
+
+const breadcrumbs = [
+  { name: 'Strona główna', href: '/' },
+  { name: 'Blog', href: '/blog-psychoterapia' },
+] as const;
+---
+
+<BaseLayout
+  title="Blog o psychoterapii CBT online – artykuły | Spokojnie"
+  description="Praktyczne artykuły o psychoterapii poznawczo-behawioralnej (CBT) online: jak wybrać terapeutę, jak wygląda pierwsza sesja i co mówią badania."
+  jsonLd={[buildBlogSchema(), buildBreadcrumbSchema(breadcrumbs)]}
+>
+  {/* 1. 2-kolumnowe pasmo listy wpisów */}
+  <BlogGrid
+    posts={BLOG_POSTS}
+    breadcrumbs={breadcrumbs}
+    heading="Blog o psychoterapii CBT"
+    headingLevel="h1"
+    lead="Praktyczne artykuły o terapii poznawczo-behawioralnej online, pierwszym spotkaniu i wyborze odpowiedniego specjalisty."
+  />
+
+  {/* 2. Karta formularza kontaktowego na przyciemnionym tle */}
+  <ContactFormBand
+    id="kontakt-blog"
+    variant="card"
+    heading="Kontakt"
+    backgroundImage={SITE_MEDIA.contactBlogBg}
+  />
+</BaseLayout>

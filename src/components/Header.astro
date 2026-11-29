@@ -1,0 +1,111 @@
+---
+import { Picture } from 'astro:assets';
+
+import { SITE_MEDIA } from '../assets/media';
+import { HEADER_CTA, NAV, SITE, normalizePath } from '../site';
+import Island from './Island.astro';
+
+const currentPath = normalizePath(Astro.url.pathname);
+const mobileLinks = [...NAV, HEADER_CTA];
+---
+
+{/* Przyklejony nagłówek na ciepłym kremowym tle (#F7F4EA — 60% dominanta) */}
+<header class="sticky top-0 z-30 border-b border-sand-200 bg-surface-cream/95 backdrop-blur-xs">
+  <div class="mx-auto flex min-h-[123px] w-full max-w-header items-center justify-between gap-6 px-4 py-6 md:min-h-[105px] md:py-[15px]">
+    <a
+      href="/"
+      class="inline-flex h-[75px] w-[174px] shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+      aria-label={`${SITE.name} — Strona główna`}
+    >
+      <Picture
+        src={SITE_MEDIA.logo}
+        formats={['avif', 'webp']}
+        widths={[174, 348]}
+        sizes="174px"
+        width={174}
+        height={74}
+        loading="eager"
+        decoding="sync"
+        alt={SITE.name}
+        class="h-auto max-h-[75px] w-[174px] object-contain"
+      />
+    </a>
+
+    <div class="hidden items-center gap-16 md:flex">
+      <nav aria-label="Nawigacja">
+        <ul class="flex items-center gap-[30px]">
+          {
+            NAV.map((item) => {
+              const isActive = currentPath === item.href;
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    class:list={[
+                      'text-base leading-normal font-normal text-prod-ink transition-colors hover:text-brand-primary-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary',
+                      isActive && 'underline decoration-brand-accent decoration-2 underline-offset-8',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <a
+        href={HEADER_CTA.href}
+        class="inline-flex items-center justify-center rounded-full bg-brand-accent px-10 py-4 text-base leading-none font-normal text-surface-white transition-colors hover:bg-brand-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+      >
+        {HEADER_CTA.label}
+      </a>
+    </div>
+
+    <Island
+      name="mobile-nav"
+      class="md:hidden"
+      data-links={JSON.stringify(mobileLinks)}
+      data-current={currentPath}
+    >
+      <!-- Fallback bez JS: ten sam przycisk i prawy panel co w src/islands/MobileNav.tsx -->
+      <details>
+        <summary
+          class="inline-flex list-none items-center rounded-full border border-prod-border bg-surface-white px-4 py-2 text-sm font-medium text-prod-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary [&::-webkit-details-marker]:hidden"
+        >
+          Menu
+        </summary>
+        <nav
+          class="absolute inset-x-0 top-full z-30 border-t border-sand-200 bg-surface-cream px-4 pt-4 pb-6 shadow-md"
+          aria-label="Nawigacja"
+        >
+          <ul class="flex flex-col items-end gap-5">
+            {
+              NAV.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={currentPath === item.href ? 'page' : undefined}
+                    class="block py-1 text-base text-prod-ink hover:text-brand-primary-text focus-visible:outline-2 focus-visible:outline-brand-primary"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="pt-1">
+              <a
+                href={HEADER_CTA.href}
+                class="inline-flex items-center justify-center rounded-full bg-brand-accent px-9 py-3.5 text-base font-normal text-surface-white hover:bg-brand-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+              >
+                {HEADER_CTA.label}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </Island>
+  </div>
+</header>

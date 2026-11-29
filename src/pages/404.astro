@@ -1,0 +1,27 @@
+---
+import ActionButton from '../components/layout/ActionButton.astro';
+import Band from '../components/layout/Band.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
+---
+
+<BaseLayout
+  title={`Nie znaleziono strony | ${SITE.name}`}
+  description="Strona, której szukasz, nie istnieje."
+  indexable={false}
+>
+  <Band surface="white" innerClass="py-24 text-center">
+    <p class="text-sm font-medium tracking-wide text-brand-primary-text uppercase">Błąd 404</p>
+    <h1 class="mt-4 font-display text-[40px] leading-[1.3] font-semibold text-prod-ink sm:text-[56px]">
+      Nie znaleziono strony
+    </h1>
+    <p class="mx-auto mt-5 max-w-md text-lg text-prod-muted">
+      Strona, której szukasz, nie istnieje lub została przeniesiona.
+    </p>
+    <div class="mt-9">
+      <ActionButton href="/" variant="primary">
+        Strona główna
+      </ActionButton>
+    </div>
+  </Band>
+</BaseLayout>

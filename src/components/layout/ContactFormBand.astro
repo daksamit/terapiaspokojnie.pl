@@ -1,0 +1,176 @@
+---
+import type { ImageMetadata } from 'astro';
+
+import { CONTACT } from '../../site';
+import Band from './Band.astro';
+
+/**
+ * Produkcyjne pasmo formularza kontaktowego / zapisów 1:1.
+ *
+ * - `variant="inline"` odwzorowuje sekcję `#zapiszsi` na stronie głównej (`ai-U65bfx`): białe pasmo,
+ *   wyśrodkowany nagłówek 40px, formularz 503px z e-mailem + wiadomością i ciemnym przyciskiem wysyłki.
+ * - `variant="card"` odwzorowuje O mnie (`ai-4ZJ2sZ`) i Blog (`ai-zP2tQs`):
+ *   pasmo z pełnoszerokościowym tłem z ciemną nakładką, wyśrodkowanym białym nagłówkiem + opcjonalnym wstępem
+ *   oraz białą kartą 606px z zaokrągleniem rounded-[20px] (p-[30px]) zawierającą imię + e-mail + wiadomość
+ *   i zielony (#4e8f67) przycisk wysyłki.
+ *
+ * Uwaga: Kamień milowy 3 podepnie wyspę Solid + Cloudflare Pages Function `/api/kontakt`
+ * (Resend). Do tego czasu formularz korzysta z zapasowego `mailto:` i wyświetla
+ * bezpośrednie dane kontaktowe, aby żadne zgłoszenie nie przepadło po cichu.
+ */
+interface Props {
+  variant?: 'inline' | 'card';
+  id?: string;
+  heading: string;
+  lead?: string;
+  submitLabel?: string;
+  messagePlaceholder?: string;
+  backgroundImage?: ImageMetadata;
+}
+
+const {
+  variant = 'inline',
+  id,
+  heading,
+  lead,
+  submitLabel = 'Wyślij wiadomość',
+  messagePlaceholder = variant === 'inline'
+    ? 'Jaka forma pomocy Cię interesuje? W jakie dni/godziny jesteś dyspozycyjny/a? Jeśli chcesz, opowiedz mi krótko o swoim problemie, a wspólnie zobaczymy, jak można Ci pomóc. Pamiętaj, nie jesteś w tym sam/a!'
+    : 'Napisz swoją wiadomość',
+  backgroundImage,
+} = Astro.props;
+
+const isCard = variant === 'card';
+const fieldIdPrefix = id ?? variant;
+---
+
+<Band
+  id={id}
+  surface={isCard ? 'media' : 'white'}
+  overlay="medium"
+  backgroundImage={isCard ? backgroundImage : undefined}
+  innerClass={isCard ? 'py-16 lg:py-24' : 'py-14 lg:py-16'}
+>
+  <div class="mx-auto max-w-[606px] text-center">
+    <h2
+      class:list={[
+        'font-display leading-[1.3] font-semibold',
+        isCard ? 'text-[32px] text-surface-white lg:text-[48px]' : 'text-[24px] text-prod-ink lg:text-[40px]',
+      ]}
+    >
+      {heading}
+    </h2>
+    {
+      lead && (
+        <p class:list={['mt-4 text-base leading-normal', isCard ? 'text-surface-white' : 'text-prod-muted']}>
+          {lead}
+        </p>
+      )
+    }
+  </div>
+
+  <div
+    class:list={[
+      'mx-auto mt-8',
+      isCard
+        ? 'max-w-[606px] rounded-media bg-surface-white p-6 text-prod-ink md:p-[30px]'
+        : 'max-w-[503px] bg-transparent',
+    ]}
+  >
+    {/* TODO(M3): zastąpić statyczny formularz mailto wyspą Solid wysyłającą żądanie na `/api/kontakt` */}
+    <form action={`mailto:${CONTACT.email}`} method="post" enctype="text/plain" class="space-y-4">
+      {
+        isCard && (
+          <div>
+            <label for={`${fieldIdPrefix}-name`} class="block text-sm font-normal text-prod-ink">
+              Imię i nazwisko
+            </label>
+            <input
+              id={`${fieldIdPrefix}-name`}
+              name="Imię i nazwisko"
+              type="text"
+              autocomplete="name"
+              placeholder="Wpisz swoje imię i nazwisko"
+              class="mt-1.5 w-full rounded-input border border-prod-border bg-surface-white px-4 py-3 text-base text-prod-ink placeholder:text-prod-muted/70 focus:border-prod-ink focus:outline-none"
+            />
+          </div>
+        )
+      }
+
+      <div>
+        <label for={`${fieldIdPrefix}-email`} class="block text-sm font-normal text-prod-ink">
+          {isCard ? 'Adres e-mail' : 'adres email'}
+        </label>
+        <input
+          id={`${fieldIdPrefix}-email`}
+          name="Adres e-mail"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder={isCard ? 'Wpisz swój adres e-mail' : 'Wpisz swój adres email'}
+          class="mt-1.5 w-full rounded-input border border-prod-border bg-surface-white px-4 py-3 text-base text-prod-ink placeholder:text-prod-muted/70 focus:border-prod-ink focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for={`${fieldIdPrefix}-message`} class="block text-sm font-normal text-prod-ink">
+          {isCard ? 'Wiadomość' : 'wiadomość'}
+        </label>
+        <textarea
+          id={`${fieldIdPrefix}-message`}
+          name="Wiadomość"
+          required
+          rows={4}
+          placeholder={messagePlaceholder}
+          class="mt-1.5 w-full rounded-input border border-prod-border bg-surface-white px-4 py-3 text-base text-prod-ink placeholder:text-prod-muted/70 focus:border-prod-ink focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="flex justify-center pt-2">
+        <button
+          type="submit"
+          class="inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-full bg-brand-accent px-10 py-3.5 text-base font-normal text-surface-white transition-colors hover:bg-brand-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+        >
+          {submitLabel}
+        </button>
+      </div>
+    </form>
+
+    <p class="mt-5 text-center text-xs leading-relaxed text-prod-muted">
+      Możesz też napisać bezpośrednio na{" "}
+      <a
+        href={`mailto:${CONTACT.email}`}
+        class="underline decoration-prod-border underline-offset-2 hover:text-prod-ink"
+      >
+        {CONTACT.email}
+      </a>
+      , przez{" "}
+      <a
+        href={CONTACT.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline decoration-prod-border underline-offset-2 hover:text-prod-ink"
+      >
+        WhatsApp
+      </a>{" "}
+      lub zadzwonić:{" "}
+      <a
+        href={CONTACT.phoneHref}
+        class="underline decoration-prod-border underline-offset-2 hover:text-prod-ink"
+      >
+        {CONTACT.phone}
+      </a>.
+    </p>
+
+    <p class="mt-3 text-center text-xs leading-relaxed text-prod-muted">
+      Administratorem danych przesłanych w wiadomości jest Katarzyna Kozioł (Spokojnie). Dane są
+      przetwarzane wyłącznie w celu odpowiedzi na zapytanie i umówienia spotkania — szczegóły w{" "}
+      <a
+        href="/polityka-prywatnosci"
+        class="underline decoration-prod-border underline-offset-2 hover:text-prod-ink"
+      >
+        Polityce prywatności
+      </a>.
+    </p>
+  </div>
+</Band>

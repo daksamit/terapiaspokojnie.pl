@@ -1,0 +1,204 @@
+---
+import { Picture, getImage } from 'astro:assets';
+
+import { BLOG_MEDIA, SITE_MEDIA } from '../assets/media';
+import ActionButton from '../components/layout/ActionButton.astro';
+import Band from '../components/layout/Band.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import CtaBand from '../components/layout/CtaBand.astro';
+import { buildBlogPostingSchema, buildBreadcrumbSchema } from '../lib/schema';
+import { BLOG_POSTS, type BlogPostMeta, SITE, pageUrl } from '../site';
+import BaseLayout from './BaseLayout.astro';
+
+/**
+ * Układ pojedynczego wpisu blogowego (`BlockBlogHeader` 954px + `BlockLayout` 812px)
+ * rozszerzony o okruszki (breadcrumbs), BlogPosting JSON-LD, boks autora E-E-A-T,
+ * powiązane artykuły i sekcję CTA.
+ */
+interface Props {
+  post: BlogPostMeta;
+}
+
+const { post } = Astro.props;
+const media = BLOG_MEDIA[post.slug];
+const ogImage = media
+  ? await getImage({ src: media.cover, width: 1200, height: 630, format: 'jpeg', quality: 82 })
+  : undefined;
+
+const articleUrl = pageUrl(`/${post.slug}`);
+const absoluteOgImage = ogImage ? new URL(ogImage.src, SITE.url).href : undefined;
+const breadcrumbs = [
+  { name: 'Strona główna', href: '/' },
+  { name: 'Blog', href: '/blog-psychoterapia' },
+  { name: post.title, href: `/${post.slug}` },
+] as const;
+
+const relatedPosts = BLOG_POSTS.filter((entry) => entry.slug !== post.slug);
+---
+
+<BaseLayout
+  title={`${post.seoTitle ?? post.title} | ${SITE.name}`}
+  description={post.description}
+  ogType="article"
+  ogImage={ogImage?.src}
+  ogImageAlt={post.coverAlt}
+  publishedAt={post.publishedAt}
+  updatedAt={post.updatedAt}
+  author={post.author}
+  section={post.category}
+  jsonLd={[
+    buildBlogPostingSchema({ post, url: articleUrl, imageUrl: absoluteOgImage }),
+    buildBreadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <Band surface="white" container="article-header" innerClass="pt-10 pb-8 text-center lg:py-[45px]">
+    <div class="mb-5">
+      <Breadcrumbs items={breadcrumbs} align="center" />
+    </div>
+
+    {
+      post.category && (
+        <p class="mt-4 text-xs font-medium tracking-wider text-brand-primary-text uppercase">
+          {post.category}
+        </p>
+      )
+    }
+
+    <h1 class="mt-3 font-display text-[32px] leading-[1.25] font-semibold text-prod-ink lg:text-[48px]">
+      {post.title}
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-prod-muted">
+      {post.description}
+    </p>
+
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-prod-muted">
+      <a
+        href="/o-mnie-psychoterapia-online"
+        class="font-medium text-prod-ink underline decoration-prod-border underline-offset-4 hover:text-surface-forest"
+      >
+        {post.author}
+      </a>
+      <span aria-hidden="true">•</span>
+      <time datetime={post.publishedAt}>{post.publishedLabel}</time>
+      <span aria-hidden="true">•</span>
+      <span>{post.minutesToRead} min czytania</span>
+    </div>
+  </Band>
+
+  <Band surface="white" container="article" innerClass="pb-16">
+    {
+      media && (
+        <figure class="mb-10 overflow-hidden rounded-media bg-surface-cream">
+          <Picture
+            src={media.body}
+            formats={['avif', 'webp']}
+            widths={[480, 812, 1200]}
+            sizes="(min-width: 840px) 812px, 100vw"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+            alt={post.coverAlt}
+            class="h-[240px] w-full object-cover md:h-[344px]"
+          />
+        </figure>
+      )
+    }
+
+    <article class="article-prose">
+      <slot />
+    </article>
+
+    {/* Boks biograficzny autorki (E-E-A-T) z linkiem do kwalifikacji */}
+    <aside
+      aria-label="O autorce"
+      class="mt-14 flex flex-col items-start gap-6 rounded-media border border-sand-200 bg-surface-cream p-6 sm:flex-row sm:items-center sm:p-8"
+    >
+      <div class="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-sand-200">
+        <Picture
+          src={SITE_MEDIA.portrait}
+          formats={['avif', 'webp']}
+          widths={[80, 160]}
+          sizes="80px"
+          quality={82}
+          loading="lazy"
+          decoding="async"
+          alt="mgr Katarzyna Kozioł – psychoterapeutka CBT online"
+          class="h-full w-full object-cover object-top"
+        />
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-medium tracking-wider text-brand-primary-text uppercase">Autorka artykułu</p>
+        <p class="font-display text-xl font-semibold text-prod-ink">{SITE.personTitle}</p>
+        <p class="text-sm leading-relaxed text-prod-muted">
+          Psycholożka i psychoterapeutka poznawczo-behawioralna w trakcie całościowego szkolenia
+          rekomendowanego przez PTTPB (III rok, Tercognitiva). Prowadzi psychoterapię CBT online dla
+          dorosłych, konsultacje rodzicielskie oraz coaching ADHD.
+        </p>
+        <p class="pt-1 text-sm">
+          <a
+            href="/o-mnie-psychoterapia-online"
+            class="font-medium text-brand-primary-text underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-primary"
+          >
+            Poznaj moje kwalifikacje i doświadczenie →
+          </a>
+        </p>
+      </div>
+    </aside>
+  </Band>
+
+  {
+    relatedPosts.length > 0 && (
+      <Band surface="mint" container="content" innerClass="py-14 lg:py-16">
+        <h2 class="text-center font-display text-[26px] leading-[1.3] font-semibold text-prod-ink lg:text-[34px]">
+          Przeczytaj również
+        </h2>
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {relatedPosts.map((related) => (
+            <article class="flex flex-col justify-between rounded-media bg-surface-white p-6">
+              <div>
+                <p class="text-xs font-medium text-prod-muted">
+                  <time datetime={related.publishedAt}>{related.publishedLabel}</time>
+                  {" "}•{" "}
+                  <span>{related.minutesToRead} min czytania</span>
+                </p>
+                <h3 class="mt-2 font-display text-xl leading-[1.3] font-semibold text-prod-ink">
+                  <a
+                    href={`/${related.slug}`}
+                    class="transition-colors hover:text-surface-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                  >
+                    {related.title}
+                  </a>
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-prod-muted">{related.description}</p>
+              </div>
+              <p class="mt-4">
+                <a
+                  href={`/${related.slug}`}
+                  class="text-sm font-medium text-brand-primary-text underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-primary hover:decoration-brand-primary"
+                >
+                  Czytaj artykuł
+                </a>
+              </p>
+            </article>
+          ))}
+        </div>
+      </Band>
+    )
+  }
+
+  <CtaBand heading="Zastanawiasz się nad pierwszym krokiem?" alignBody="center">
+    <p>
+      Możesz umówić się na 50-minutową konsultację lub krótsze, 25-minutowe spotkanie wstępne online
+      (100 zł), aby spokojnie sprawdzić, czy ta forma współpracy będzie dla Ciebie odpowiednia.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+      <ActionButton href="/#zapiszsi" variant="primary">
+        Umów konsultację online
+      </ActionButton>
+      <ActionButton href="/cennik-psychoterapii" variant="outline-dark">
+        Zobacz cennik
+      </ActionButton>
+    </div>
+  </CtaBand>
+</BaseLayout>

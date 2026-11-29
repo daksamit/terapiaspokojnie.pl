@@ -1,0 +1,42 @@
+name: Wdrożenie na Cloudflare Pages
+
+# main    -> produkcja (https://terapiaspokojnie.pages.dev, własna domena później)
+# develop -> podgląd   (https://develop.terapiaspokojnie.pages.dev)
+
+on:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Instalacja zależności
+        run: bun install --frozen-lockfile
+
+      - name: Sprawdzanie typów
+        run: bun run check
+
+      - name: Budowanie
+        run: bun run build
+
+      - name: Wdrożenie
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=terapiaspokojnie --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }} --commit-dirty=true

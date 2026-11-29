@@ -1,0 +1,114 @@
+---
+import { getImage } from 'astro:assets';
+
+import { SITE_MEDIA } from '../assets/media';
+import ContactFormBand from '../components/layout/ContactFormBand.astro';
+import SplitSection from '../components/layout/SplitSection.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, buildProfilePageSchema } from '../lib/schema';
+import { SITE } from '../site';
+
+const portraitAsset = await getImage({ src: SITE_MEDIA.portrait, width: 800, format: 'jpeg', quality: 84 });
+const portraitUrl = new URL(portraitAsset.src, SITE.url).href;
+
+const breadcrumbs = [
+  { name: 'Strona główna', href: '/' },
+  { name: 'O mnie', href: '/o-mnie-psychoterapia-online' },
+] as const;
+---
+
+<BaseLayout
+  title="O mnie – mgr Katarzyna Kozioł, psychoterapeutka CBT | Spokojnie"
+  description="Poznaj mgr Katarzynę Kozioł – psycholożkę i psychoterapeutkę CBT w trakcie szkolenia (Tercognitiva/PTTPB). Doświadczenie z OIK, OZSS i poradni."
+  jsonLd={[buildProfilePageSchema(portraitUrl), buildBreadcrumbSchema(breadcrumbs)]}
+>
+  {/* 1. Poznajmy się + Kwalifikacje + portret */}
+  <SplitSection
+    variant="about"
+    breadcrumbs={breadcrumbs}
+    eyebrow="Poznajmy się"
+    heading="mgr Katarzyna Kozioł — psycholożka i psychoterapeutka CBT"
+    headingLevel="h1"
+    image={SITE_MEDIA.portrait}
+    imageAlt="mgr Katarzyna Kozioł – psychoterapeutka CBT online"
+    priority={true}
+  >
+    <p>
+      Jestem psycholożką oraz psychoterapeutką w trakcie całościowego szkolenia (III rok) w nurcie
+      poznawczo-behawioralnym w ośrodku rekomendowanym przez Polskie Towarzystwo Terapii
+      Poznawczo-Behawioralnej. Obecnie swoją pracę zawodową w całości koncentruję na psychoterapii
+      online, co pozwala mi skupić się w pełni na procesie terapeutycznym i oferować stałe, dostępne
+      wsparcie niezależnie od miejsca zamieszkania klienta.
+    </p>
+    <p>
+      W pracy terapeutycznej korzystam z metod terapii poznawczo-behawioralnej (CBT), terapii
+      dialektyczno-behawioralnej (DBT), terapii akceptacji i zaangażowania (ACT) oraz terapii
+      schematów. Wspólnie z klientem przyglądamy się jego myślom, emocjom, zachowaniom i reakcjom
+      ciała, aby lepiej je zrozumieć oraz rozpoznać utrwalone schematy, które mogą utrudniać
+      codzienne funkcjonowanie. Pracuję w podejściu opartym na akceptacji, empatii i współpracy,
+      zakładając, że to klient jest ekspertem od swojego życia, a ja towarzyszę mu w procesie
+      zmiany.
+    </p>
+    <p>
+      Doświadczenie zawodowe zdobywałam m.in. w ośrodku interwencji kryzysowej, Opiniodawczym
+      Zespole Sądowych Specjalistów oraz w poradni psychologiczno-pedagogicznej, pracując z dziećmi,
+      młodzieżą i ich rodzicami. Pracowałam również w szkołach, przedszkolach oraz w prywatnym
+      gabinecie stacjonarnym. Dziś całą tę wiedzę i doświadczenie wykorzystuję w pracy
+      terapeutycznej online, skupiając się na uważnej, rzetelnej i indywidualnie dopasowanej
+      psychoterapii.
+    </p>
+
+    <div class="pt-4">
+      <h2 class="font-display text-[20px] leading-[1.3] font-semibold text-prod-ink lg:text-[26px]">
+        Kwalifikacje
+      </h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 text-base leading-normal text-prod-ink">
+        <li>tytuł magistra psychologii uzyskany na Uniwersytecie Ignatianum w Krakowie, 2015</li>
+        <li>4-letnia Szkoła Terapii Poznawczo-Behawioralnej Tercognitiva w Krakowie (III rok), 2023 – obecnie</li>
+        <li>
+          Studia podyplomowe: Przygotowanie Pedagogiczne dla Psychologów, Wyższa Szkoła Kształcenia
+          Zawodowego, 2020–2022
+        </li>
+        <li>
+          Studia podyplomowe: Problemy psychologii klinicznej dzieci i młodzieży, Uniwersytet SWPS,
+          2022–2023
+        </li>
+        <li>Trener TUS i Trener Kontroli Złości, Ośrodek Psychoterapii SUKCES, 2023</li>
+      </ul>
+    </div>
+
+    <div class="pt-4">
+      <h2 class="font-display text-[20px] leading-[1.3] font-semibold text-prod-ink lg:text-[26px]">
+        Etyka i poufność
+      </h2>
+      <p class="mt-3">
+        Obowiązuje mnie tajemnica zawodowa zgodna z Kodeksem Etycznym Psychologa Polskiego
+        Towarzystwa Psychologicznego oraz zasadami etycznymi wykonywania zawodu psychoterapeuty.
+        Szczegóły oferty znajdziesz w{" "}
+        <a
+          href="/cennik-psychoterapii"
+          class="font-medium text-brand-primary-text underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-primary"
+        >
+          cenniku sesji online
+        </a>
+        , a więcej o przebiegu spotkań przeczytasz w artykule{" "}
+        <a
+          href="/jak-wyglada-pierwsza-sesja-terapii-cbt-online-czego-sie-spodziewac"
+          class="font-medium text-brand-primary-text underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-primary"
+        >
+          jak wygląda pierwsza sesja terapii CBT online
+        </a>.
+      </p>
+      {/* TODO(właściciel): dodać wzmiankę o stałej superwizji po potwierdzeniu */}
+    </div>
+  </SplitSection>
+
+  {/* 2. Karta formularza kontaktowego na przyciemnionym tle */}
+  <ContactFormBand
+    id="kontakt-o-mnie"
+    variant="card"
+    heading="Kontakt"
+    lead="Jeśli masz jakieś pytania, chętnie na nie odpowiem."
+    backgroundImage={SITE_MEDIA.contactAboutBg}
+  />
+</BaseLayout>

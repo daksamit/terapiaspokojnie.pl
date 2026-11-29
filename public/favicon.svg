@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- TODO(właściciel): znak zastępczy — podmienić na docelową ikonę marki gabinetu -->
+  <rect width="64" height="64" rx="16" fill="#388762"/>
+  <circle cx="30" cy="34" r="16" fill="none" stroke="#f7f4ea" stroke-width="5"/>
+  <circle cx="44" cy="20" r="6" fill="#c44900"/>
+</svg>

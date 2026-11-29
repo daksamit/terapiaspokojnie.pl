@@ -1,0 +1,17 @@
+# Przekierowania dla Cloudflare Pages.
+# 12 pozostałych adresów demo sklepu z kreatora Hostinger zaindeksowanych w starej mapie witryny:
+/classic-cap-hpeszv / 301
+/creative-course-session / 301
+/face-serum-gxrcld / 301
+/group-fitness-class / 301
+/handmade-vase-slowpy / 301
+/hand-soap-giguos / 301
+/individual-coaching-session / 301
+/intro-language-tutoring-session / 301
+/set-of-plates-cxlzwx / 301
+/sunglasses-iubjnq / 301
+/wooden-chair-mopukh / 301
+/wool-sweater-lortoo / 301
+
+# Zapasowe przekierowanie wewnętrznego sluga strony głównej z Hostingera:
+/strona-g-owna / 301

@@ -1,0 +1,27 @@
+---
+/**
+ * Wyspa Solid 2 nad statycznym fallbackiem.
+ *
+ * Zawartość slotu jest renderowana na serwerze, więc działa bez JavaScriptu.
+ * Następnie `src/islands/main.ts` montuje wyspę zarejestrowaną pod `name`
+ * i zastępuje fallback w przeglądarce. Dodatkowe propsy są renderowane jako
+ * atrybuty — dane wyspy przekazuj przez `data-*`.
+ */
+interface Props {
+  /** Klucz w mapie ISLANDS (`src/islands/main.ts`). */
+  name: string;
+  class?: string;
+}
+
+const { name, class: className, ...data } = Astro.props;
+---
+
+<div data-island={name} class={className} {...data}>
+  <slot />
+</div>
+
+<script>
+  import { mountIslands } from '../islands/main';
+
+  mountIslands();
+</script>

@@ -1,0 +1,19 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# local tooling state
+.wrangler/
+.dev.vars
+.zcode/
+
+# logs
+*.log
+
+# environment
+.env
+.env.*
+.DS_Store

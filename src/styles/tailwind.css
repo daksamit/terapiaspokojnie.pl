@@ -1,0 +1,177 @@
+/*
+ * Tokeny projektowe i układu dla „Spokojnie” (terapiaspokojnie.pl).
+ *
+ * Proporcje 60 / 30 / 10 (6 : 3 : 1):
+ * - 60% Dominanta (tło i oddech): #F7F4EA ciepły krem (surface-cream / sand-100) + #FFFFFF karty
+ * - 30% Drugi plan (tożsamość i struktura): #388762 zieleń (brand-primary / sage-500),
+ *   #1D4534 głęboka zieleń (surface-forest) oraz #07020D tusz/stopka (prod-ink / surface-obsidian)
+ * - 10% Akcent (wyłącznie główne CTA i stan aktywny): #C44900 terakota (brand-accent / terracotta-600)
+ *
+ * Fonty: Inter (tekst główny) i Lora (nagłówki), hostowane lokalnie przez Fontsource
+ * z pełnym wsparciem polskich znaków (Latin Extended) i bez żądań do usług zewnętrznych.
+ */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/lora';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-display: 'Lora Variable', 'Lora', ui-serif, Georgia, 'Times New Roman', serif;
+
+  /* Kontenery układu */
+  --container-header: 77.5rem; /* 1240px */
+  --container-content: 76.5rem; /* 1224px */
+  --container-article-header: 59.625rem; /* 954px */
+  --container-article: 50.75rem; /* 812px */
+
+  /* Zaokrąglenia */
+  --radius-media: 1.25rem; /* 20px */
+  --radius-input: 0.625rem; /* 10px */
+
+  /* Semantyczne tokeny powierzchni, akcentów i tekstu (60 / 30 / 10) */
+  --color-surface-white: #ffffff;
+  --color-surface-cream: #f7f4ea;
+  --color-surface-mint: #f7f4ea;
+  --color-surface-forest: #1d4534;
+  --color-surface-obsidian: #07020d;
+
+  /* 30% — zieleń marki (nawigacja, linki, badge, sekcje wtórne) */
+  --color-brand-primary: #388762;
+  --color-brand-primary-text: #235740;
+  --color-brand-primary-on-dark: #8ac9a8;
+  --color-brand-teal: #1d4534;
+
+  /* 10% — akcent konwersji (wyłącznie główne przyciski CTA i aktywny stan) */
+  --color-brand-accent: #c44900;
+  --color-brand-accent-hover: #9e3a00;
+  --color-brand-terracotta: #c44900;
+  --color-brand-terracotta-text: #9e3a00;
+  --color-brand-terracotta-on-dark: #f08c4b;
+
+  /* Tekst i obramowania */
+  --color-prod-ink: #07020d;
+  --color-prod-muted: #453e4b;
+  --color-prod-on-dark-muted: #dfd9cb;
+  --color-prod-border: #cfc7b8;
+
+  /* Główny: zieleń (sage, zakotwiczona w #388762) */
+  --color-sage-50: #f1f8f4;
+  --color-sage-100: #dcefe4;
+  --color-sage-200: #bae0cb;
+  --color-sage-300: #8ac9a8;
+  --color-sage-400: #58ab82;
+  --color-sage-500: #388762;
+  --color-sage-600: #2c6d4f;
+  --color-sage-700: #235740;
+  --color-sage-800: #1d4534;
+  --color-sage-900: #17382a;
+  --color-sage-950: #0c2018;
+
+  /* Akcent: ciepła terakota (terracotta, zakotwiczona w #C44900) */
+  --color-terracotta-50: #fff6ed;
+  --color-terracotta-100: #ffead5;
+  --color-terracotta-200: #fed1aa;
+  --color-terracotta-300: #fdb074;
+  --color-terracotta-400: #f08c4b;
+  --color-terracotta-500: #e1651c;
+  --color-terracotta-600: #c44900;
+  --color-terracotta-700: #9e3a00;
+  --color-terracotta-800: #7f3006;
+  --color-terracotta-900: #672909;
+  --color-terracotta-950: #381302;
+
+  /* Powierzchnie: ciepły krem (sand, zakotwiczony w #F7F4EA) */
+  --color-sand-50: #fbf9f3;
+  --color-sand-100: #f7f4ea;
+  --color-sand-200: #ebe5d3;
+  --color-sand-300: #dad0b5;
+  --color-sand-400: #c4b590;
+  --color-sand-500: #ac986d;
+  --color-sand-600: #927c54;
+  --color-sand-700: #766242;
+  --color-sand-800: #615037;
+  --color-sand-900: #50422f;
+  --color-sand-950: #2a2217;
+
+  /* Tekst i czerń: głęboki tusz (ink, zakotwiczony w #07020D) */
+  --color-ink-50: #f6f5f7;
+  --color-ink-100: #e9e6ec;
+  --color-ink-200: #d4cfd9;
+  --color-ink-300: #b4acb9;
+  --color-ink-400: #8d8494;
+  --color-ink-500: #6f6676;
+  --color-ink-600: #58505f;
+  --color-ink-700: #453e4b;
+  --color-ink-800: #332d38;
+  --color-ink-900: #1e1824;
+  --color-ink-950: #07020d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Produkcyjny rytm typograficzny artykułu w kolumnie 812px */
+.article-prose {
+  color: var(--color-prod-ink);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.article-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.article-prose h2 {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-prod-ink);
+}
+
+.article-prose h3 {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-prod-ink);
+}
+
+.article-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.article-prose li + li {
+  margin-top: 0.5rem;
+}
+
+.article-prose a {
+  color: var(--color-brand-primary-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-brand-primary) 45%, transparent);
+  text-underline-offset: 4px;
+}
+
+.article-prose a:hover {
+  color: var(--color-brand-primary);
+  text-decoration-color: var(--color-brand-primary);
+}
