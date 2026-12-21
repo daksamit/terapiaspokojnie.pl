@@ -7,7 +7,7 @@ import ActionButton from './ActionButton.astro';
 import Band from './Band.astro';
 
 /**
- * Pasmo Hero strony głównej — jasny układ redakcyjny (split) na ciepłym kremowym tle (#F7F4EA).
+ * Pasmo Hero strony głównej – jasny układ redakcyjny (split) na ciepłym kremowym tle (#F7F4EA).
  *
  * Lewa kolumna: słowny znak marki w kursywie Lora, główny nagłówek H1, krótki opis,
  * przycisk CTA (terakota #C44900) + opcjonalny przycisk wtórny oraz hasło merytoryczne.
@@ -21,6 +21,9 @@ interface Props {
   ctaHref: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
+  /** Zwięzła podpowiedź pod głównym CTA (np. informacja o natychmiastowej rezerwacji w kalendarzu). */
+  ctaMicrocopy?: string;
+  ctaMicrocopyPreviewOnly?: boolean;
   /** Opcjonalne zweryfikowane podsumowanie opinii; pomijane do czasu oparcia na realnych opiniach. */
   ratingText?: string;
   tagline: string;
@@ -36,6 +39,8 @@ const {
   ctaHref,
   secondaryCtaLabel,
   secondaryCtaHref,
+  ctaMicrocopy,
+  ctaMicrocopyPreviewOnly = false,
   ratingText,
   tagline,
   image = SITE_MEDIA.heroCorner,
@@ -78,6 +83,27 @@ const {
           )
         }
       </div>
+
+      {
+        ctaMicrocopy && (
+          <p
+            hidden={ctaMicrocopyPreviewOnly}
+            data-preview-only={ctaMicrocopyPreviewOnly ? 'true' : undefined}
+            class="mt-4 inline-flex items-center gap-2 text-sm leading-normal font-medium text-brand-primary-text"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M8 3v4M16 3v4M3 10h18"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>{ctaMicrocopy}</span>
+          </p>
+        )
+      }
 
       {
         ratingText && (

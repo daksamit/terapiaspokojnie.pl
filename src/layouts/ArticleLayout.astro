@@ -51,9 +51,9 @@ const relatedPosts = BLOG_POSTS.filter((entry) => entry.slug !== post.slug);
     buildBreadcrumbSchema(breadcrumbs),
   ]}
 >
-  <Band surface="white" container="article-header" innerClass="pt-10 pb-8 text-center lg:py-[45px]">
-    <div class="mb-5">
-      <Breadcrumbs items={breadcrumbs} align="center" />
+  <Band surface="white" container="article-header" innerClass="pt-6 pb-8 text-center md:pt-10 lg:pb-[45px]">
+    <div class="mb-8 md:mb-10">
+      <Breadcrumbs items={breadcrumbs} />
     </div>
 
     {
@@ -194,7 +194,7 @@ const relatedPosts = BLOG_POSTS.filter((entry) => entry.slug !== post.slug);
       (100 zł), aby spokojnie sprawdzić, czy ta forma współpracy będzie dla Ciebie odpowiednia.
     </p>
     <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
-      <ActionButton href="/#zapiszsi" variant="primary">
+      <ActionButton href="/#zapisz-sie" variant="primary">
         Umów konsultację online
       </ActionButton>
       <ActionButton href="/cennik-psychoterapii" variant="outline-dark">

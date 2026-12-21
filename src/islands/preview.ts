@@ -2,7 +2,7 @@
  * Obsługa trybu podglądu (`?preview=1`) dla funkcji będących jeszcze w trakcie wdrażania
  * (np. formularz kontaktowy przed konfiguracją Resend / przyszły kalendarz rezerwacji).
  *
- * Tryb jest bezstanowy (brak cookies i localStorage) — wystarczy dodać `?preview=1` do adresu URL.
+ * Tryb jest bezstanowy (brak cookies i localStorage): wystarczy dodać `?preview=1` do adresu URL.
  */
 export function isPreviewMode(): boolean {
   if (typeof window === 'undefined') return false;

@@ -14,6 +14,7 @@ const { items, align = 'left' } = Astro.props;
     {
       items.map((item, index) => {
         const isLast = index === items.length - 1;
+        const isHome = index === 0 && item.href === '/';
         return (
           <li class="inline-flex items-center gap-2">
             {index > 0 && <span aria-hidden="true">/</span>}
@@ -21,6 +22,38 @@ const { items, align = 'left' } = Astro.props;
               <span aria-current="page" class="text-prod-ink">
                 {item.name}
               </span>
+            ) : isHome ? (
+              <a
+                href={item.href}
+                aria-label={item.name}
+                title={item.name}
+                class="inline-flex items-center text-prod-muted transition-colors hover:text-prod-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0">
+                  <path
+                    d="M3.5 10.5 12 3.5l8.5 7"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.5 20.5v-5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="sr-only">{item.name}</span>
+              </a>
             ) : (
               <a
                 href={item.href}

@@ -14,7 +14,7 @@ schemaType: Service + FAQPage + BreadcrumbList
 internalLinks:
   - /cennik-psychoterapii
   - /o-mnie-psychoterapia-online
-  - /#zapiszsi
+  - /#zapisz-sie
   - /coaching-adhd-dla-doroslych-na-czym-polega-i-czym-rozni-sie-od-terapii
 ---
 
@@ -24,25 +24,25 @@ internalLinks:
 
 **Coaching ADHD dla dorosłych online**
 
-Praktyczne spotkania oparte na wiedzy psychologicznej oraz narzędziach CBT i ACT — skoncentrowane na codziennym funkcjonowaniu, organizacji, planowaniu i regulacji emocji. Bez oceniania i bez gotowych schematów „dla każdego”.
+Praktyczne spotkania oparte na wiedzy psychologicznej oraz narzędziach CBT i ACT, skoncentrowane na codziennym funkcjonowaniu, organizacji, planowaniu i regulacji emocji. Bez oceniania i bez gotowych schematów „dla każdego”.
 
 - **Czas trwania:** 50 minut (online, Google Meet)
-- **Cena:** 170 zł (lub krótkie spotkanie wstępne 25 min — 100 zł)
-- **CTA:** Umów spotkanie online (`/#zapiszsi`) | Zobacz pełny cennik (`/cennik-psychoterapii`)
+- **Cena:** 170 zł (lub krótkie spotkanie wstępne 25 min – 100 zł)
+- **CTA:** Umów spotkanie online (`/#zapisz-sie`) | Zobacz pełny cennik (`/cennik-psychoterapii`)
 
 ---
 
 ## Dla kogo jest coaching ADHD online?
 
-Coaching ADHD jest dla osób dorosłych — z formalną diagnozą ADHD lub zmagających się z objawami, które utrudniają codzienne funkcjonowanie — które potrzebują konkretnych, dopasowanych do siebie strategii działania.
+Coaching ADHD jest dla osób dorosłych (z formalną diagnozą ADHD lub zmagających się z objawami, które utrudniają codzienne funkcjonowanie), które potrzebują konkretnych, dopasowanych do siebie strategii działania.
 
 Wspólnie pracujemy m.in. nad:
 
-- **organizacją i strukturą dnia** — budowaniem nawyków, które rzeczywiście da się utrzymać przy zmiennej energii i uwadze,
-- **prokrastynacją i uruchamianiem zadań** — rozumieniem blokady przed działaniem i szukaniem realnych sposobów na pierwszy krok,
-- **planowaniem i priorytetami** — dzieleniem dużych obowiązków na mniejsze etapy, radzeniem sobie z poczuciem przytłoczenia,
-- **regulacją emocji i napięcia** — pracą z frustracją, przebodźcowaniem, samokrytyką i zmęczeniem codziennym wysiłkiem,
-- **balansem między pracą a odpoczynkiem** — zauważaniem przeciążenia zanim pojawi się wypalenie.
+- **organizacją i strukturą dnia** – budowaniem nawyków, które rzeczywiście da się utrzymać przy zmiennej energii i uwadze,
+- **prokrastynacją i uruchamianiem zadań** – rozumieniem blokady przed działaniem i szukaniem realnych sposobów na pierwszy krok,
+- **planowaniem i priorytetami** – dzieleniem dużych obowiązków na mniejsze etapy, radzeniem sobie z poczuciem przytłoczenia,
+- **regulacją emocji i napięcia** – pracą z frustracją, przebodźcowaniem, samokrytyką i zmęczeniem codziennym wysiłkiem,
+- **balansem między pracą a odpoczynkiem** – zauważaniem przeciążenia zanim pojawi się wypalenie.
 
 ---
 
@@ -50,24 +50,24 @@ Wspólnie pracujemy m.in. nad:
 
 Warto jasno określić ramy współpracy, żebyś mógł/mogła wybrać formę wsparcia dopasowaną do swoich potrzeb:
 
-- **Coaching ADHD nie jest diagnozą medyczną ani psychologiczną** — jeśli potrzebujesz formalnej diagnozy lub oceny farmakoterapii, właściwym krokiem jest konsultacja z lekarzem psychiatrą lub psychologiem diagnostą.
-- **Coaching skupia się na „tu i teraz” oraz codziennych nawykach** — nie obejmuje pogłębionej pracy nad zaburzeniami psychicznymi, traumą czy depresją.
+- **Coaching ADHD nie jest diagnozą medyczną ani psychologiczną** – jeśli potrzebujesz formalnej diagnozy lub oceny farmakoterapii, właściwym krokiem jest konsultacja z lekarzem psychiatrą lub psychologiem diagnostą.
+- **Coaching skupia się na „tu i teraz” oraz codziennych nawykach** – nie obejmuje pogłębionej pracy nad zaburzeniami psychicznymi, traumą czy depresją.
 - **Jeśli w trakcie okaże się, że bardziej pomocna będzie psychoterapia CBT** (np. przy nasilonym lęku, obniżonym nastroju czy utrwalonych schematach), możemy omówić przejście do [psychoterapii indywidualnej CBT](/cennik-psychoterapii) lub dobór innej formy pomocy.
 
 ---
 
 ## Jak wygląda współpraca krok po kroku?
 
-1. **Pierwsze spotkanie (25 min lub 50 min)** — poznajemy Twoje codzienne trudności, dotychczasowe sposoby radzenia sobie i sprawdzamy, czy coaching jest odpowiednią formą wsparcia.
-2. **Wyznaczenie konkretnych celów** — wybieramy 1–2 najważniejsze obszary na start, zamiast próbować zmienić całe życie naraz.
-3. **Testowanie narzędzi między sesjami** — korzystamy z rozwiązań z nurtu CBT i ACT, sprawdzamy co działa w Twojej codzienności i na bieżąco korygujemy plan.
-4. **Elastyczna częstotliwość** — tempo i liczbę spotkań dostosowujemy do Twoich celów i zasobów.
+1. **Pierwsze spotkanie (25 min lub 50 min)** – poznajemy Twoje codzienne trudności, dotychczasowe sposoby radzenia sobie i sprawdzamy, czy coaching jest odpowiednią formą wsparcia.
+2. **Wyznaczenie konkretnych celów** – wybieramy 1–2 najważniejsze obszary na start, zamiast próbować zmienić całe życie naraz.
+3. **Testowanie narzędzi między sesjami** – korzystamy z rozwiązań z nurtu CBT i ACT, sprawdzamy co działa w Twojej codzienności i na bieżąco korygujemy plan.
+4. **Elastyczna częstotliwość** – tempo i liczbę spotkań dostosowujemy do Twoich celów i zasobów.
 
 ---
 
 ## Kto prowadzi spotkania?
 
-Spotkania prowadzi **mgr Katarzyna Kozioł** — psycholożka oraz psychoterapeutka poznawczo-behawioralna w trakcie całościowego 4-letniego szkolenia (III rok, Tercognitiva, ośrodek rekomendowany przez PTTPB). Swoją pracę poddaję stałej superwizji i kieruję się tajemnicą zawodową zgodną z Kodeksem Etycznym Psychologa PTP.
+Spotkania prowadzi **mgr Katarzyna Kozioł** – psycholożka oraz psychoterapeutka poznawczo-behawioralna w trakcie całościowego 4-letniego szkolenia (III rok, Tercognitiva, ośrodek rekomendowany przez PTTPB). Swoją pracę poddaję stałej superwizji i kieruję się tajemnicą zawodową zgodną z Kodeksem Etycznym Psychologa PTP.
 
 [Poznaj moje kwalifikacje i doświadczenie →](/o-mnie-psychoterapia-online)
 
@@ -95,7 +95,7 @@ Praca opiera się na rzetelnej wiedzy psychologicznej oraz narzędziach nurtów 
 
 ### Jak często odbywają się spotkania?
 
-Częstotliwość ustalamy indywidualnie — w zależności od celu i etapu pracy spotkania mogą odbywać się co tydzień lub co dwa tygodnie.
+Częstotliwość ustalamy indywidualnie. W zależności od celu i etapu pracy spotkania mogą odbywać się co tydzień lub co dwa tygodnie.
 
 ---
 
@@ -103,4 +103,4 @@ Częstotliwość ustalamy indywidualnie — w zależności od celu i etapu pracy
 
 Chcesz sprawdzić, czy coaching ADHD będzie dla Ciebie pomocny? Możesz zacząć od 25-minutowego spotkania wstępnego lub 50-minutowej konsultacji online.
 
-[Umów spotkanie online](/#zapiszsi) | [Zobacz pełny cennik](/cennik-psychoterapii)
+[Umów spotkanie online](/#zapisz-sie) | [Zobacz pełny cennik](/cennik-psychoterapii)

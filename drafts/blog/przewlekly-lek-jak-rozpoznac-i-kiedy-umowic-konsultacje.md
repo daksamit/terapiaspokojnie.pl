@@ -13,11 +13,11 @@ coverAlt: TODO(właściciel) – opisać wybrane zdjęcie okładkowe
 
 > **TODO(właściciel):** Przejrzeć merytorycznie część o objawach lęku i wskazówkach bezpieczeństwa (numery kryzysowe) przed publikacją.
 
-Lęk sam w sobie nie jest naszym wrogiem. To naturalny system alarmowy organizmu, który ostrzega przed zagrożeniem i pomaga reagować w trudnych sytuacjach. Problem zaczyna się wtedy, gdy alarm nie wyłącza się nawet wtedy, gdy wokół jest obiektywnie bezpiecznie — i stopniowo zaczyna odbierać sen, energię oraz spokój.
+Lęk sam w sobie nie jest naszym wrogiem. To naturalny system alarmowy organizmu, który ostrzega przed zagrożeniem i pomaga reagować w trudnych sytuacjach. Problem zaczyna się wtedy, gdy alarm nie wyłącza się nawet wtedy, gdy wokół jest obiektywnie bezpiecznie, i stopniowo zaczyna odbierać sen, energię oraz spokój.
 
 ## Zwykły stres a przewlekły lęk
 
-Krótkotrwały stres ma zazwyczaj konkretną przyczynę (np. ważna rozmowa, termin w pracy) i opada, gdy sytuacja mija. Przy **przewlekłym lęku** napięcie utrzymuje się przez tygodnie lub miesiące, a umysł nieustannie szuka kolejnych powodów do martwienia się — kiedy jeden temat się rozwiązuje, niemal od razu pojawia się następny.
+Krótkotrwały stres ma zazwyczaj konkretną przyczynę (np. ważna rozmowa, termin w pracy) i opada, gdy sytuacja mija. Przy **przewlekłym lęku** napięcie utrzymuje się przez tygodnie lub miesiące, a umysł nieustannie szuka kolejnych powodów do martwienia się: kiedy jeden temat się rozwiązuje, niemal od razu pojawia się następny.
 
 ## Jak może objawiać się przewlekły lęk?
 
@@ -58,12 +58,12 @@ Nie trzeba czekać, aż lęk całkowicie uniemożliwi funkcjonowanie. Warto rozw
 
 ## Jak pomaga terapia CBT online?
 
-Terapia poznawczo-behawioralna jest metodą pierwszego wyboru w pracy z zaburzeniami lękowymi — a badania pokazują, że jej skuteczność w formie online jest porównywalna ze spotkaniami stacjonarnymi (więcej na ten temat znajdziesz w artykule [Dlaczego online? O psychoterapii CBT w formie zdalnej](/dlaczego-online-o-psychoterapii-cbt-w-formie-zdalnej)).
+Terapia poznawczo-behawioralna jest metodą pierwszego wyboru w pracy z zaburzeniami lękowymi, a badania pokazują, że jej skuteczność w formie online jest porównywalna ze spotkaniami stacjonarnymi (więcej na ten temat znajdziesz w artykule [Dlaczego online? O psychoterapii CBT w formie zdalnej](/dlaczego-online-o-psychoterapii-cbt-w-formie-zdalnej)).
 
-Podczas spotkań w bezpiecznym tempie przyglądamy się temu, co uruchamia i podtrzymuje lęk, uczymy się regulowania napięcia w ciele oraz stopniowego odzyskiwania sprawczości — bez rzucania na głęboką wodę.
+Podczas spotkań w bezpiecznym tempie przyglądamy się temu, co uruchamia i podtrzymuje lęk, uczymy się regulowania napięcia w ciele oraz stopniowego odzyskiwania sprawczości, bez rzucania na głęboką wodę.
 
-_Ważne: Jeśli doświadczasz ostrego kryzysu lub myśli zagrażających życiu, sięgnij natychmiast po pilną pomoc — zadzwoń pod numer alarmowy **112** lub skontaktuj się z bezpłatną linią wsparcia dla dorosłych w kryzysie psychicznym (**116 123**)._
+_Ważne: Jeśli doświadczasz ostrego kryzysu lub myśli zagrażających życiu, sięgnij natychmiast po pilną pomoc: zadzwoń pod numer alarmowy **112** lub skontaktuj się z bezpłatną linią wsparcia dla dorosłych w kryzysie psychicznym (**116 123**)._
 
 ## Pierwszy krok bez presji
 
-Jeśli rozpoznajesz u siebie część powyższych objawów i chcesz spokojnie porozmawiać o swojej sytuacji, możesz przeczytać [jak wygląda pierwsza sesja terapii CBT online](/jak-wyglada-pierwsza-sesja-terapii-cbt-online-czego-sie-spodziewac) lub [umówić konsultację psychologiczną online](/#zapiszsi).
+Jeśli rozpoznajesz u siebie część powyższych objawów i chcesz spokojnie porozmawiać o swojej sytuacji, możesz przeczytać [jak wygląda pierwsza sesja terapii CBT online](/jak-wyglada-pierwsza-sesja-terapii-cbt-online-czego-sie-spodziewac) lub [umówić konsultację psychologiczną online](/#zapisz-sie).

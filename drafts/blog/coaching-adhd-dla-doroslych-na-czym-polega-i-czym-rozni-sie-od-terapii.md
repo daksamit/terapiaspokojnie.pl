@@ -2,7 +2,7 @@
 status: draft
 type: blog-post
 slug: coaching-adhd-dla-doroslych-na-czym-polega-i-czym-rozni-sie-od-terapii
-title: Coaching ADHD dla dorosłych — na czym polega i czym różni się od terapii?
+title: Coaching ADHD dla dorosłych – na czym polega i czym różni się od terapii?
 seoTitle: Coaching ADHD dla dorosłych – czym różni się od terapii?
 description: Czym jest coaching ADHD dla dorosłych, jak wyglądają spotkania z psycholożką w oparciu o CBT/ACT i kiedy lepiej wybrać psychoterapię? Sprawdź praktyczne porównanie.
 author: Katarzyna Kozioł
@@ -13,7 +13,7 @@ coverAlt: TODO(właściciel) – opisać wybrane zdjęcie okładkowe (np. notatn
 
 > **TODO(właściciel):** Przejrzeć szkic przed publikacją, dobrać zdjęcia (`cover` i `body`) oraz potwierdzić przykłady codziennych trudności, z którymi najczęściej pracujesz w coachingu ADHD.
 
-Wiele dorosłych osób z ADHD — lub z wyraźnymi trudnościami w koncentracji i organizacji — mówi na początku rozmowy coś bardzo podobnego: _„Wiem, co powinnam zrobić, ale nie potrafię się za to zabrać. Próbowałam już dziesięciu aplikacji do planowania i każda działała przez trzy dni.”_
+Wiele dorosłych osób z ADHD (lub z wyraźnymi trudnościami w koncentracji i organizacji) mówi na początku rozmowy coś bardzo podobnego: _„Wiem, co powinnam zrobić, ale nie potrafię się za to zabrać. Próbowałam już dziesięciu aplikacji do planowania i każda działała przez trzy dni.”_
 
 W takich momentach często pojawia się pytanie: czy szukać psychoterapii, czy może coachingu ADHD? A czym właściwie te dwie formy wsparcia się różnią?
 
@@ -23,12 +23,12 @@ Coaching ADHD to praktyczna, ustrukturyzowana praca skoncentrowana na codziennym
 
 W mojej praktyce coaching ADHD opieram na wiedzy psychologicznej oraz narzędziach terapii poznawczo-behawioralnej (CBT) i terapii akceptacji i zaangażowania (ACT). W zależności od Twoich potrzeb pracujemy m.in. nad:
 
-- **organizacją i strukturą dnia** — budowaniem prostych rytuałów, które wytrzymują spadek energii,
-- **uruchamianiem zadań i prokrastynacją** — obniżaniem progu wejścia, dzieleniem zadań na realne kroki,
-- **planowaniem i priorytetami** — odciążaniem pamięci roboczej i ograniczaniem poczucia chaosu,
-- **regulacją emocji** — radzeniem sobie z frustracją, przebodźcowaniem i surową samokrytyką po „nieidealnych” dniach.
+- **organizacją i strukturą dnia** – budowaniem prostych rytuałów, które wytrzymują spadek energii,
+- **uruchamianiem zadań i prokrastynacją** – obniżaniem progu wejścia, dzieleniem zadań na realne kroki,
+- **planowaniem i priorytetami** – odciążaniem pamięci roboczej i ograniczaniem poczucia chaosu,
+- **regulacją emocji** – radzeniem sobie z frustracją, przebodźcowaniem i surową samokrytyką po „nieidealnych” dniach.
 
-## Coaching ADHD a psychoterapia — najważniejsze różnice
+## Coaching ADHD a psychoterapia – najważniejsze różnice
 
 Choć obie formy spotkań mogą być bardzo pomocne (a czasem się uzupełniają), mają inny cel i inny zakres pracy:
 
@@ -54,10 +54,10 @@ Nie musisz mieć stuprocentowej pewności przed pierwszym spotkaniem. Podczas ko
 
 ## Czy trzeba mieć formalną diagnozę ADHD?
 
-Nie. Z coachingu korzystają zarówno osoby po diagnozie ADHD (często łączące farmakoterapię z nauką nowych strategii), jak i osoby, które dopiero rozważają diagnozę albo po prostu chcą lepiej radzić sobie z uwagą, organizacją i przeciążeniem. Jednocześnie zawsze uczciwie przypominam: coaching nie jest diagnozą — jeśli potrzebujesz oficjalnego rozpoznania, warto skonsultować się z lekarzem psychiatrą lub psychologiem diagnostą.
+Nie. Z coachingu korzystają zarówno osoby po diagnozie ADHD (często łączące farmakoterapię z nauką nowych strategii), jak i osoby, które dopiero rozważają diagnozę albo po prostu chcą lepiej radzić sobie z uwagą, organizacją i przeciążeniem. Jednocześnie zawsze uczciwie przypominam: coaching nie jest diagnozą. Jeśli potrzebujesz oficjalnego rozpoznania, warto skonsultować się z lekarzem psychiatrą lub psychologiem diagnostą.
 
 ## Jak zacząć?
 
 Sesja coachingu psychologicznego / coachingu ADHD online trwa 50 minut (170 zł), a jeśli wolisz najpierw sprawdzić, czy ta forma pracy jest dla Ciebie, możesz umówić 25-minutowe spotkanie wstępne (100 zł).
 
-Możesz zajrzeć do [cennika sesji online](/cennik-psychoterapii) lub [napisać do mnie przez formularz kontaktowy](/#zapiszsi), żeby omówić dogodny termin.
+Możesz zajrzeć do [cennika sesji online](/cennik-psychoterapii) lub [napisać do mnie przez formularz kontaktowy](/#zapisz-sie), żeby omówić dogodny termin.

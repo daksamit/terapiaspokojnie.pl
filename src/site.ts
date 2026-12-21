@@ -1,6 +1,6 @@
 /**
  * Globalne fakty o stronie. Umieszczaj tu wyłącznie informacje, które gabinet
- * już publikuje na terapiaspokojnie.pl — nigdy nie dodawaj prywatnych danych.
+ * już publikuje na terapiaspokojnie.pl – nigdy nie dodawaj prywatnych danych.
  */
 /**
  * Publiczne profile zewnętrzne gabinetu.
@@ -43,6 +43,81 @@ export const CONTACT = {
 export interface NavItem {
   href: string;
   label: string;
+}
+
+export interface BookingEventType {
+  /** Slug wydarzenia w Cal.com (np. `cal.com/<username>/<slug>`). */
+  slug: string;
+  label: string;
+  duration: string;
+  price: string;
+  description: string;
+  badge?: string;
+}
+
+/**
+ * Konfiguracja samodzielnej rezerwacji terminów w Cal.com (darmowy plan Individual).
+ *
+ * TODO(właściciel): po założeniu konta na https://cal.com i utworzeniu 5 typów spotkań
+ * zsynchronizowanych z Google Calendar + Google Meet:
+ * 1. Wpisz swój publiczny identyfikator w `username` (np. `terapiaspokojnie` lub `katarzyna-koziol`).
+ * 2. Upewnij się, że slugi w `eventTypes` odpowiadają adresom w Cal.com.
+ * 3. Zmień `enabled: true`, aby strona automatycznie włączyła kalendarz i nowe CTA bez trybu `?preview=1`.
+ *
+ * Nigdy nie wpisuj tu numeru konta bankowego ani numeru BLIK (repozytorium jest publiczne):
+ * instrukcje płatności trzymaj w prywatnym e-mailu potwierdzającym w Cal.com.
+ */
+export const BOOKING = {
+  enabled: false,
+  origin: 'https://cal.com',
+  embedOrigin: 'https://app.cal.com',
+  username: 'terapiaspokojnie',
+  eventTypes: [
+    {
+      slug: 'spotkanie-wstepne',
+      label: 'Spotkanie wstępne online',
+      duration: '25 min',
+      price: '100 zł',
+      description: 'Krótkie spotkanie zapoznawcze, określenie potrzeb i możliwości dalszej współpracy.',
+      badge: 'Na pierwszy raz',
+    },
+    {
+      slug: 'sesja-cbt-konsultacja',
+      label: 'Sesja psychoterapii CBT / konsultacja',
+      duration: '50 min',
+      price: '170 zł',
+      description: 'Regularna sesja terapii poznawczo-behawioralnej lub konsultacja indywidualna.',
+    },
+    {
+      slug: 'coaching-adhd',
+      label: 'Coaching psychologiczny / coaching ADHD',
+      duration: '50 min',
+      price: '170 zł',
+      description: 'Praca nad organizacją, planowaniem, prokrastynacją i regulacją emocji (CBT/ACT).',
+    },
+    {
+      slug: 'konsultacja-rodzicielska',
+      label: 'Konsultacja rodzicielska',
+      duration: '50 min',
+      price: '200 zł',
+      description: 'Wsparcie dla rodziców dzieci w wieku przedszkolnym i wczesnoszkolnym.',
+    },
+    {
+      slug: 'konsultacja-dla-par',
+      label: 'Konsultacja dla par',
+      duration: '50 min',
+      price: '200 zł',
+      description: 'Spotkanie ukierunkowane na komunikację, relację i rozwiązywanie konfliktów.',
+    },
+  ] as readonly BookingEventType[],
+} as const;
+
+export function bookingEventUrl(slug: string, username: string = BOOKING.username): string {
+  return `${BOOKING.origin}/${username}/${slug}`;
+}
+
+export function bookingProfileUrl(username: string = BOOKING.username): string {
+  return `${BOOKING.origin}/${username}`;
 }
 
 export interface BreadcrumbItem {
@@ -97,7 +172,7 @@ export function pageUrl(pathname: string): string {
   return new URL(normalizePath(pathname), SITE.url).href;
 }
 
-/** Nawigacja główna — dokładne trasy produkcyjne 1:1. */
+/** Nawigacja główna – dokładne trasy produkcyjne 1:1. */
 export const NAV: readonly NavItem[] = [
   { href: '/', label: 'Strona główna' },
   { href: '/o-mnie-psychoterapia-online', label: 'O mnie' },
@@ -105,10 +180,10 @@ export const NAV: readonly NavItem[] = [
   { href: '/blog-psychoterapia', label: 'Blog' },
 ];
 
-/** Przycisk CTA w przyklejonym nagłówku — dokładny cel produkcyjny 1:1 (`/#zapiszsi`). */
+/** Przycisk CTA w przyklejonym nagłówku (`/#zapisz-sie`). */
 export const HEADER_CTA: NavItem = {
-  href: '/#zapiszsi',
-  label: 'Kontakt',
+  href: '/#zapisz-sie',
+  label: BOOKING.enabled ? 'Umów termin' : 'Kontakt',
 };
 
 /** Daty ostatnich istotnych aktualizacji treści tras statycznych (używane w sitemap.xml). */
@@ -172,17 +247,17 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'Czy trzeba się przygotować do pierwszej sesji terapii online?',
     answer:
-      'Nie ma takiej konieczności. Jeśli czujesz się spokojniej z notatkami, możesz zapisać, z czym przychodzisz i jakie masz oczekiwania. Jeśli jednak przygotowywanie się wywołuje napięcie, nie musisz robić niczego wcześniej — prowadzę rozmowę pytaniami w uporządkowany i bezpieczny sposób.',
+      'Nie ma takiej konieczności. Jeśli czujesz się spokojniej z notatkami, możesz zapisać, z czym przychodzisz i jakie masz oczekiwania. Jeśli jednak przygotowywanie się wywołuje napięcie, nie musisz robić niczego wcześniej. Prowadzę rozmowę pytaniami w uporządkowany i bezpieczny sposób.',
   },
   {
     question: 'Czy muszę mieć włączoną kamerkę podczas pierwszego spotkania?',
     answer:
-      'Spotkania odbywają się przez Google Meet (link wysyłam mailowo przed sesją). Jeśli jednak włączenie kamery na początku jest dla Ciebie zbyt trudne, istnieje możliwość odbycia pierwszej sesji bez kamerki lub w skróconym czasie — najważniejsze jest Twoje poczucie komfortu.',
+      'Spotkania odbywają się przez Google Meet (link wysyłam mailowo przed sesją). Jeśli jednak włączenie kamery na początku jest dla Ciebie zbyt trudne, istnieje możliwość odbycia pierwszej sesji bez kamerki lub w skróconym czasie – najważniejsze jest Twoje poczucie komfortu.',
   },
   {
     question: 'Czy pierwsza sesja zobowiązuje do rozpoczęcia całej terapii?',
     answer:
-      'Nie. Pierwsze spotkanie ma charakter konsultacyjny i zapoznawczy — możesz spokojnie sprawdzić, jak czujesz się w kontakcie i czy ta forma współpracy Ci odpowiada. Możesz także zacząć od krótszego, 25-minutowego spotkania wstępnego (100 zł).',
+      'Nie. Pierwsze spotkanie ma charakter konsultacyjny i zapoznawczy, więc możesz spokojnie sprawdzić, jak czujesz się w kontakcie i czy ta forma współpracy Ci odpowiada. Możesz także zacząć od krótszego, 25-minutowego spotkania wstępnego (100 zł).',
   },
   {
     question: 'Jak przebiega płatność i czy mogę otrzymać fakturę?',
@@ -197,7 +272,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'Czy mogę korzystać z terapii po polsku, mieszkając za granicą?',
     answer:
-      'Tak — wszystkie sesje odbywają się w 100% online po polsku, niezależnie od kraju zamieszkania. W terapii indywidualnej CBT spotkania odbywają się standardowo raz w tygodniu i trwają 50 minut.',
+      'Tak, wszystkie sesje odbywają się w 100% online po polsku, niezależnie od kraju zamieszkania. W terapii indywidualnej CBT spotkania odbywają się standardowo raz w tygodniu i trwają 50 minut.',
   },
   {
     question: 'Czy spotkania objęte są tajemnicą zawodową i superwizją?',

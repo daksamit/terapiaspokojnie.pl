@@ -16,10 +16,12 @@ const breadcrumbs = [
   description="Informacje o przetwarzaniu danych osobowych (RODO), tajemnicy zawodowej, formularzu kontaktowym i plikach cookies w serwisie terapiaspokojnie.pl."
   jsonLd={[buildBreadcrumbSchema(breadcrumbs)]}
 >
-  <Band surface="white" container="article" innerClass="py-12 lg:py-20">
-    <Breadcrumbs items={breadcrumbs} />
+  <Band surface="white" container="article" innerClass="pt-6 pb-12 md:pt-10 lg:pb-20">
+    <div class="mb-10 md:mb-12">
+      <Breadcrumbs items={breadcrumbs} />
+    </div>
 
-    <h1 class="mt-4 font-display text-[32px] leading-[1.25] font-semibold text-prod-ink lg:text-[48px]">
+    <h1 class="font-display text-[32px] leading-[1.25] font-semibold text-prod-ink lg:text-[48px]">
       Polityka prywatności
     </h1>
 
@@ -59,7 +61,7 @@ const breadcrumbs = [
       </ul>
       <p>
         Przesyłając wiadomość przez formularz kontaktowy lub e-mail, nie musisz opisywać
-        szczegółowych danych wrażliwych na temat swojego zdrowia — wystarczy krótka informacja o
+        szczegółowych danych wrażliwych na temat swojego zdrowia. Wystarczy krótka informacja o
         formie wsparcia, która Cię interesuje, oraz preferowanych terminach.
       </p>
 
@@ -81,10 +83,14 @@ const breadcrumbs = [
         <li>usługa przekazywania wiadomości wysłanych przez formularz kontaktowy (Resend),</li>
         <li>dostawcę poczty elektronicznej obsługującej adres {CONTACT.email},</li>
         <li>
-          Google Meet — w przypadku umówionych sesji wideokonsultacyjnych online (link do spotkania
+          Cal.com – w przypadku samodzielnej rezerwacji terminu przez kalendarz online (obsługa
+          zapisu, powiadomień oraz synchronizacji z kalendarzem spotkań),
+        </li>
+        <li>
+          Google Meet – w przypadku umówionych sesji wideokonsultacyjnych online (link do spotkania
           przekazywany jest indywidualnie drogą mailową),
         </li>
-        <li>WhatsApp — wyłącznie wtedy, gdy sam/a wybierzesz ten kanał kontaktu.</li>
+        <li>WhatsApp – wyłącznie wtedy, gdy sam/a wybierzesz ten kanał kontaktu.</li>
       </ul>
 
       <h2>5. Okres przechowywania danych</h2>
@@ -111,7 +117,9 @@ const breadcrumbs = [
       <h2>7. Pliki cookies i analityka</h2>
       <p>
         Strona <strong>terapiaspokojnie.pl</strong> jest statycznym serwisem informacyjnym i nie
-        korzysta z reklamowych ani śledzących plików cookies podmiotów trzecich.
+        korzysta z reklamowych ani śledzących plików cookies podmiotów trzecich. Zewnętrzny kalendarz
+        rezerwacji (Cal.com) ładowany jest wyłącznie na żądanie użytkownika – dopiero po kliknięciu
+        wybranego rodzaju spotkania.
       </p>
     </article>
   </Band>

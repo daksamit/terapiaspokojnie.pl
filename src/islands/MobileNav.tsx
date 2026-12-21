@@ -10,7 +10,7 @@ export interface NavLink {
 
 const PANEL_ID = 'mobile-nav-panel';
 
-function MobileNav(props: { links: readonly NavLink[]; currentPath: string }) {
+function MobileNav(props: { links: readonly NavLink[]; currentPath: string; ctaIcon: 'calendar' | 'mail' }) {
   const [open, setOpen] = createSignal(false);
   let trigger: HTMLButtonElement | undefined;
   let panel: HTMLDivElement | undefined;
@@ -130,16 +130,39 @@ function MobileNav(props: { links: readonly NavLink[]; currentPath: string }) {
                       class="inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-accent px-9 py-3.5 text-base font-normal text-surface-white transition-colors hover:bg-brand-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                       onClick={() => setOpen(false)}
                     >
-                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0">
-                        <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
-                        <path
-                          d="M4.5 7.5 12 13l7.5-5.5"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
+                      <Show
+                        when={props.ctaIcon === 'calendar'}
+                        fallback={
+                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0">
+                            <rect
+                              x="3"
+                              y="5"
+                              width="18"
+                              height="14"
+                              rx="2.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                            />
+                            <path
+                              d="M4.5 7.5 12 13l7.5-5.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        }
+                      >
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0">
+                          <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                          <path
+                            d="M8 3v4M16 3v4M3 10h18"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                          />
+                        </svg>
+                      </Show>
                       <span>{cta().label}</span>
                     </a>
                   </li>
@@ -156,8 +179,9 @@ function MobileNav(props: { links: readonly NavLink[]; currentPath: string }) {
 const mount: IslandModule['mount'] = (el) => {
   const links = JSON.parse(el.dataset.links ?? '[]') as NavLink[];
   const currentPath = el.dataset.current ?? '/';
+  const ctaIcon = el.dataset.ctaIcon === 'calendar' ? 'calendar' : 'mail';
   el.replaceChildren();
-  render(() => <MobileNav links={links} currentPath={currentPath} />, el);
+  render(() => <MobileNav links={links} currentPath={currentPath} ctaIcon={ctaIcon} />, el);
 };
 
 export default { mount } satisfies IslandModule;

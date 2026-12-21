@@ -37,13 +37,13 @@
   --color-surface-forest: #1d4534;
   --color-surface-obsidian: #07020d;
 
-  /* 30% — zieleń marki (nawigacja, linki, badge, sekcje wtórne) */
+  /* 30% – zieleń marki (nawigacja, linki, badge, sekcje wtórne) */
   --color-brand-primary: #388762;
   --color-brand-primary-text: #235740;
   --color-brand-primary-on-dark: #8ac9a8;
   --color-brand-teal: #1d4534;
 
-  /* 10% — akcent konwersji (wyłącznie główne przyciski CTA i aktywny stan) */
+  /* 10% – akcent konwersji (wyłącznie główne przyciski CTA i aktywny stan) */
   --color-brand-accent: #c44900;
   --color-brand-accent-hover: #9e3a00;
   --color-brand-terracotta: #c44900;

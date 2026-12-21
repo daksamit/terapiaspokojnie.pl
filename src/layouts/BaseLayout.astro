@@ -38,7 +38,7 @@ const {
 const canonical = pageUrl(Astro.url.pathname);
 
 // Domyślny obraz podglądu w social mediach (1200×630 PNG).
-// TODO(właściciel): public/og-image.png to wersja wygenerowana pod paletę Spokojnie — podmienić po przygotowaniu docelowej grafiki.
+// TODO(właściciel): public/og-image.png to wersja wygenerowana pod paletę Spokojnie; podmienić po przygotowaniu docelowej grafiki.
 const resolvedOgPath = ogImage ?? '/og-image.png';
 const absoluteOgImage = new URL(resolvedOgPath, SITE.url).href;
 const resolvedOgAlt = ogImageAlt ?? SITE.defaultOgImageAlt;

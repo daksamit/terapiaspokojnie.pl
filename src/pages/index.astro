@@ -5,7 +5,7 @@ import { SITE_MEDIA } from '../assets/media';
 import ActionButton from '../components/layout/ActionButton.astro';
 import Band from '../components/layout/Band.astro';
 import BlogGrid from '../components/layout/BlogGrid.astro';
-import ContactFormBand from '../components/layout/ContactFormBand.astro';
+import BookingBand from '../components/layout/BookingBand.astro';
 import CtaBand from '../components/layout/CtaBand.astro';
 import FaqBand from '../components/layout/FaqBand.astro';
 import HeroBand from '../components/layout/HeroBand.astro';
@@ -13,7 +13,7 @@ import ServiceGrid, { type ServiceHighlight, type ServiceItem } from '../compone
 import SplitSection from '../components/layout/SplitSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildFaqSchema, buildSiteGraph } from '../lib/schema';
-import { BLOG_POSTS, CONTACT, FAQ_ITEMS, SITE } from '../site';
+import { BLOG_POSTS, BOOKING, CONTACT, FAQ_ITEMS, SITE } from '../site';
 
 const portraitAsset = await getImage({ src: SITE_MEDIA.portrait, width: 800, format: 'jpeg', quality: 84 });
 const portraitUrl = new URL(portraitAsset.src, SITE.url).href;
@@ -94,14 +94,15 @@ const firstSessionSteps = [
   {
     step: '1',
     title: 'Wybór formy i terminu',
-    description:
-      'Napisz e-mail na kontakt@terapiaspokojnie.pl lub wiadomość na WhatsApp. Możesz umówić 50-minutową konsultację albo krótsze, 25-minutowe spotkanie wstępne.',
+    description: BOOKING.enabled
+      ? 'Wybierz rodzaj spotkania i dogodną godzinę w kalendarzu online — bez dzwonienia. Możesz umówić 50-minutową sesję albo krótsze, 25-minutowe spotkanie wstępne.'
+      : 'Napisz e-mail na kontakt@terapiaspokojnie.pl lub wiadomość na WhatsApp. Możesz umówić 50-minutową konsultację albo krótsze, 25-minutowe spotkanie wstępne.',
   },
   {
     step: '2',
     title: 'Link do Google Meet na e-mail',
     description:
-      'Przed spotkaniem otrzymasz indywidualny link do bezpiecznej rozmowy wideo — łączysz się wygodnie z domu, z Polski lub zagranicy.',
+      'Przed spotkaniem otrzymasz indywidualny link do bezpiecznej rozmowy wideo. Łączysz się wygodnie z domu, z Polski lub zagranicy.',
   },
   {
     step: '3',
@@ -121,11 +122,13 @@ const firstSessionSteps = [
   <HeroBand
     brandTitle={SITE.name}
     heading="Psychoterapia poznawczo-behawioralna (CBT) online"
-    lead="Profesjonalna pomoc psychologiczna i terapia oparta na dowodach naukowych — w komfortowym otoczeniu, z Polski i z zagranicy."
-    ctaLabel="Umów się teraz"
-    ctaHref="/#zapiszsi"
+    lead="Profesjonalna pomoc psychologiczna i terapia oparta na dowodach naukowych – w komfortowym otoczeniu, z Polski i z zagranicy."
+    ctaLabel={BOOKING.enabled ? 'Wybierz wolny termin online' : 'Umów się teraz'}
+    ctaHref="/#zapisz-sie"
     secondaryCtaLabel="Zobacz cennik"
     secondaryCtaHref="/cennik-psychoterapii"
+    ctaMicrocopy="Sprawdź aktualny kalendarz i zarezerwuj termin od razu – bez dzwonienia"
+    ctaMicrocopyPreviewOnly={!BOOKING.enabled}
     tagline="Zaufaj terapii popartej dowodami naukowymi"
     image={SITE_MEDIA.heroCorner}
     imageAlt="Spokojny, słoneczny kącik z miękkim fotelem, filiżanką herbaty, notatnikiem i zieloną rośliną"
@@ -217,7 +220,7 @@ const firstSessionSteps = [
     </ol>
 
     <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-      <ActionButton href="/#zapiszsi" variant="primary">
+      <ActionButton href="/#zapisz-sie" variant="primary">
         Umów spotkanie
       </ActionButton>
       <ActionButton href="/jak-wyglada-pierwsza-sesja-terapii-cbt-online-czego-sie-spodziewac" variant="outline-light">
@@ -226,8 +229,8 @@ const firstSessionSteps = [
     </div>
   </Band>
 
-  {/* 6. Zapisz się na sesję — pasmo formularza inline (#zapiszsi) */}
-  <ContactFormBand id="zapiszsi" variant="inline" heading="Zapisz się na sesję" />
+  {/* 6. Zapisz się na sesję – dwutorowe pasmo rezerwacji (#zapisz-sie) */}
+  <BookingBand id="zapisz-sie" />
 
   {/* 7. Pasmo FAQ */}
   <FaqBand
@@ -238,7 +241,7 @@ const firstSessionSteps = [
     items={FAQ_ITEMS}
   />
 
-  {/* 8. Z bloga — pasmo podglądu wpisów (linkowanie wewnętrzne do artykułów) */}
+  {/* 8. Z bloga – pasmo podglądu wpisów (linkowanie wewnętrzne do artykułów) */}
   <BlogGrid
     posts={BLOG_POSTS}
     heading="Z bloga"
@@ -250,7 +253,7 @@ const firstSessionSteps = [
     ctaHref="/blog-psychoterapia"
   />
 
-  {/* 9. Rezerwacja sesji — ciemnozielone pasmo CTA */}
+  {/* 9. Rezerwacja sesji – ciemnozielone pasmo CTA */}
   <CtaBand heading="Rezerwacja sesji" alignBody="left" mutedBody={true}>
     <p>
       Jeśli chcesz zarezerwować sesję lub dowiedzieć się więcej o możliwościach współpracy, napisz

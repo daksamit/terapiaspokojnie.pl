@@ -24,11 +24,11 @@ interface Props {
 const { breadcrumbs, heading, lead, items, footnote } = Astro.props;
 ---
 
-<Band surface="mint" innerClass="py-12 lg:py-20">
+<Band surface="mint" innerClass={breadcrumbs && breadcrumbs.length > 0 ? 'pt-6 pb-12 md:pt-10 lg:pb-20' : 'py-12 lg:py-20'}>
   {
     breadcrumbs && breadcrumbs.length > 0 && (
-      <div class="mb-6">
-        <Breadcrumbs items={breadcrumbs} align="center" />
+      <div class="mb-10 md:mb-12">
+        <Breadcrumbs items={breadcrumbs} />
       </div>
     )
   }
@@ -57,7 +57,7 @@ const { breadcrumbs, heading, lead, items, footnote } = Astro.props;
               {item.description}
             </p>
           </div>
-          <p class="mt-5 text-lg leading-normal font-medium text-prod-ink">
+          <p class="mt-5 text-xl leading-snug font-semibold text-brand-primary-text">
             {item.price}
           </p>
         </article>

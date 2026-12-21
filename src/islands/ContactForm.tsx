@@ -123,7 +123,7 @@ function ContactForm(props: ContactFormProps) {
             </span>
           </p>
 
-          {/* Pole pułapkowe przeciw botom — ukryte dla użytkowników i czytników ekranu. */}
+          {/* Pole pułapkowe przeciw botom, ukryte dla użytkowników i czytników ekranu. */}
           <div class="sr-only" aria-hidden="true">
             <label for={`${props.fieldIdPrefix}-website`}>Strona internetowa</label>
             <input

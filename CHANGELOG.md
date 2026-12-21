@@ -8,6 +8,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- **Cal.com online self-booking integration (Stage B — code ready, gated behind `BOOKING.enabled` / `?preview=1`):**
+  - Added centralized `BOOKING` config and URL helpers in `src/site.ts` matching all 5 session types (25 min / 50 min).
+  - Added lazy-loaded Solid 2 `booking-calendar` island (`src/islands/BookingCalendar.tsx`, registered in `src/islands/main.ts`) that loads `app.cal.com/embed/embed.js` strictly on click (0 KB JS and 0 third-party cookies on page load), with direct external fallback links and `?preview=1&cal=<username>` live testing support.
+  - Added two-path `#zapisz-sie` `BookingBand.astro` (with legacy `#zapiszsi` anchor alias; Primary: Cal.com self-booking with zero-JS fallback; Secondary: direct email, WhatsApp, and contact form), Hero booking microcopy, and calendar CTA icon in `Header.astro` / `MobileNav.tsx`.
+  - Added Cal.com disclosure to Section 4 and Section 7 of `src/pages/polityka-prywatnosci.astro`.
 - **24h cancellation & 3-day refund policy:** Added confirmed cancellation and BLIK/bank-transfer refund Q&A to `FAQ_ITEMS` in `src/site.ts` (automatically included in `FAQPage` JSON-LD) and mirrored a concise policy note in `src/pages/cennik-psychoterapii.astro`.
 - **Required RODO consent checkbox:** Added an accessible required checkbox linking to `/polityka-prywatnosci` in `src/components/layout/ContactFormBand.astro`.
 - **Contact form backend (Milestone 3):**

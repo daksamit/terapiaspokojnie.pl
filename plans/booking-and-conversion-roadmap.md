@@ -83,11 +83,12 @@ Hedepy does not provide an embeddable review widget for external therapist websi
 
 #### Website Integration
 
-- [ ] Update Hero CTA & Header CTA copy to highlight instant slot selection (_"Wybierz wolny termin online"_ + microcopy _"Sprawdź aktualny kalendarz i zarezerwuj termin od razu — bez dzwonienia"_).
-- [ ] Build a clean two-path `#zapiszsi` booking band:
-  - **Primary:** _"Wybierz termin w kalendarzu online"_ — lazy-loaded Solid 2 island opening/embedding Cal.com on demand, with a zero-JS `<a href="https://cal.com/...">` fallback (zero LCP/CLS/INP penalty, no third-party cookies until interacted with).
+- [x] Update Hero CTA & Header CTA copy to highlight instant slot selection (_"Wybierz wolny termin online"_ + microcopy _"Sprawdź aktualny kalendarz i zarezerwuj termin od razu – bez dzwonienia"_) — wired via `BOOKING.enabled` in `src/site.ts` and previewable immediately with `?preview=1`.
+- [x] Build a clean two-path `#zapisz-sie` booking band (`src/components/layout/BookingBand.astro`, with legacy `#zapiszsi` anchor alias):
+  - **Primary:** _"Wybierz termin w kalendarzu online"_ — lazy-loaded Solid 2 island (`src/islands/BookingCalendar.tsx`) opening/embedding Cal.com on demand, with a zero-JS `<a href="https://cal.com/...">` fallback (zero LCP/CLS/INP penalty, no third-party cookies until interacted with).
   - **Secondary:** _"Masz pytanie przed zapisem? Napisz wiadomość"_ — keeps the contact form & WhatsApp option for hesitant visitors or low-fee consultation inquiries.
-- [ ] Add **Cal.com** to Section 4 (_Odbiorcy danych i narzędzia zewnętrzne_) of `src/pages/polityka-prywatnosci.astro`.
+- [x] Add **Cal.com** to Section 4 (_Odbiorcy danych i narzędzia zewnętrzne_) and Section 7 of `src/pages/polityka-prywatnosci.astro`.
+- [ ] **Final activation (after Owner Setup Checklist):** set `BOOKING.username` (and verify the 5 event slugs) and flip `BOOKING.enabled = true` in `src/site.ts`.
 
 ### Stage C — Contact Form Backend (M3) & Domain Cutover
 

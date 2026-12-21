@@ -5,10 +5,10 @@
  * i pole pułapkowe przeciw spamowi) oraz wysyła wiadomość tekstową przez API Resend.
  *
  * Wymagane zmienne środowiskowe w Cloudflare Pages (nigdy nie umieszczaj ich w repo):
- * - `RESEND_API_KEY` — klucz API Resend z uprawnieniami do wysyłki
+ * - `RESEND_API_KEY`: klucz API Resend z uprawnieniami do wysyłki
  * Opcjonalne nadpisania:
- * - `CONTACT_FROM` — nadawca ze zweryfikowanej domeny (domyślnie `form.terapiaspokojnie.pl`)
- * - `CONTACT_TO` — docelowy adres skrzynki gabinetu (domyślnie `kontakt@terapiaspokojnie.pl`)
+ * - `CONTACT_FROM`: nadawca ze zweryfikowanej domeny (domyślnie `form.terapiaspokojnie.pl`)
+ * - `CONTACT_TO`: docelowy adres skrzynki gabinetu (domyślnie `kontakt@terapiaspokojnie.pl`)
  */
 
 export interface ContactEnv {
@@ -163,7 +163,7 @@ export async function onRequestPost(context: PagesContextLike): Promise<Response
     );
   }
 
-  // Pole pułapkowe przeciw botom — zwracamy pozorny sukces bez wysyłania e-maila.
+  // Pole pułapkowe przeciw botom: zwracamy pozorny sukces bez wysyłania e-maila.
   if (payload.website.length > 0) {
     return jsonResponse({ ok: true }, 200);
   }
@@ -197,8 +197,8 @@ export async function onRequestPost(context: PagesContextLike): Promise<Response
   const fromAddress = context.env.CONTACT_FROM?.trim() || DEFAULT_FROM;
   const toAddress = context.env.CONTACT_TO?.trim() || DEFAULT_TO;
   const subject = payload.name
-    ? `Nowa wiadomość (${payload.name}) — terapiaspokojnie.pl`
-    : 'Nowa wiadomość — terapiaspokojnie.pl';
+    ? `Nowa wiadomość (${payload.name}) – terapiaspokojnie.pl`
+    : 'Nowa wiadomość – terapiaspokojnie.pl';
 
   try {
     const resendResponse = await fetch(RESEND_ENDPOINT, {
@@ -217,7 +217,7 @@ export async function onRequestPost(context: PagesContextLike): Promise<Response
     });
 
     if (!resendResponse.ok) {
-      // Logujemy wyłącznie kod statusu — nigdy treści wiadomości ani danych pacjenta.
+      // Logujemy wyłącznie kod statusu, nigdy treści wiadomości ani danych pacjenta.
       console.error(JSON.stringify({ event: 'contact_resend_error', status: resendResponse.status }));
       return jsonResponse(
         {

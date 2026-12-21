@@ -36,11 +36,14 @@ const {
 } = Astro.props;
 ---
 
-<Band surface={surface} innerClass="py-12 lg:py-[60px]">
+<Band
+  surface={surface}
+  innerClass={breadcrumbs && breadcrumbs.length > 0 ? 'pt-6 pb-12 md:pt-10 lg:pb-[60px]' : 'py-12 lg:py-[60px]'}
+>
   {
     breadcrumbs && breadcrumbs.length > 0 && (
-      <div class="mb-6">
-        <Breadcrumbs items={breadcrumbs} align="center" />
+      <div class="mb-10 md:mb-12">
+        <Breadcrumbs items={breadcrumbs} />
       </div>
     )
   }
