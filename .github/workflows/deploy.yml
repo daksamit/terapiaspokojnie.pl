@@ -1,12 +1,14 @@
-name: Wdrożenie na Cloudflare Pages
+name: Deploy to Cloudflare Pages
 
-# main    -> produkcja (https://terapiaspokojnie.pages.dev, własna domena później)
-# develop -> podgląd   (https://develop.terapiaspokojnie.pages.dev)
+# Currently manual-only (`workflow_dispatch`) until Cloudflare secrets and the
+# `terapiaspokojnie` Pages project are configured. Once ready, uncomment `push`
+# below so `main` deploys to production (`terapiaspokojnie.pages.dev`) and
+# `develop` deploys to preview (`develop.terapiaspokojnie.pages.dev`).
 
 on:
-  push:
-    branches: [main, develop]
   workflow_dispatch:
+  # push:
+  #   branches: [main, develop]
 
 permissions:
   contents: read
@@ -17,24 +19,27 @@ concurrency:
 
 jobs:
   deploy:
+    name: Build & Deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: oven-sh/setup-bun@v2
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
-      - name: Instalacja zależności
+      - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Sprawdzanie typów
+      - name: Type check
         run: bun run check
 
-      - name: Budowanie
+      - name: Build
         run: bun run build
 
-      - name: Wdrożenie
+      - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

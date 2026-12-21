@@ -4,9 +4,14 @@ Kroki wyłącznie dla właściciela. Agent nie wykonuje żadnego z nich, chyba �
 
 ## Wdrożenie (po kamieniu milowym 1)
 
-- [ ] Przejrzeć stan roboczy repozytorium, a następnie utworzyć commit i wypchnąć na `main` (repozytorium jest publiczne — bez żadnych sekretów).
-- [ ] Dodać sekrety repozytorium `CLOUDFLARE_API_TOKEN` oraz `CLOUDFLARE_ACCOUNT_ID` (GitHub → Settings → Secrets and variables → Actions). Workflow `.github/workflows/deploy.yml` będzie wtedy wdrażał `main` → produkcja, `develop` → podgląd (preview) w projekcie Pages `terapiaspokojnie`.
-- [ ] Alternatywa dla CI: `bunx wrangler login`, a następnie `bun run deploy` (pierwsze uruchomienie tworzy projekt Pages).
+- [x] Przejrzeć stan roboczy repozytorium, utworzyć commit i wypchnąć na `main` (repozytorium jest publiczne — bez żadnych sekretów).
+- [ ] **Przypomnienie (CI / Cloudflare Pages):** `.github/workflows/deploy.yml` działa obecnie wyłącznie na **ręczne uruchomienie (`workflow_dispatch`)**, aby push nie kończył się błędem przed konfiguracją sekretów. Do tego czasu wdrożenia można uruchamiać ręcznie lokalnie: `bunx wrangler login`, a następnie `bun run deploy` (pierwsze uruchomienie tworzy projekt Pages).
+- [ ] Aby włączyć automatyczne wdrożenia w GitHub Actions:
+  1. Dodać sekrety repozytorium w GitHub → Settings → Secrets and variables → Actions:
+     - `CLOUDFLARE_API_TOKEN` (uprawnienia: **Account → Cloudflare Pages → Edit**)
+     - `CLOUDFLARE_ACCOUNT_ID`
+  2. Upewnić się, że projekt Pages `terapiaspokojnie` już istnieje w Cloudflare — nieinteraktywne CI nie zapyta o jego utworzenie (`bunx wrangler pages project create terapiaspokojnie --production-branch=main` albo Direct Upload w panelu Cloudflare).
+  3. Odkomentować sekcję `push:` (`branches: [main, develop]`) w `.github/workflows/deploy.yml` (`main` → produkcja, `develop` → preview).
 - [ ] Sprawdzić adres `*.pages.dev` od początku do końca (desktop + telefon, wyspa menu, linki, 404).
 
 ## Vault (repozytorium space)
