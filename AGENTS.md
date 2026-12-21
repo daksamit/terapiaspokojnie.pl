@@ -1,6 +1,6 @@
 # terapiaspokojnie.pl
 
-Kod źródłowy **https://terapiaspokojnie.pl** — strony gabinetu psychoterapii
+Kod źródłowy **https://terapiaspokojnie.pl** – strony gabinetu psychoterapii
 „Spokojnie” (Katarzyna Kozioł): psychoterapia CBT online, wyłącznie po polsku.
 
 To niewielka strona wizytówkowa. Utrzymuj ją małą, statyczną i spokojną.
@@ -9,10 +9,10 @@ Nigdy nie twórz commitów, chyba że użytkownik wyraźnie o to poprosi.
 
 ## Fakty
 
-- GitHub: `daksamit/terapiaspokojnie.pl` (**repozytorium publiczne** — nigdy nie umieszczaj tu
+- GitHub: `daksamit/terapiaspokojnie.pl` (**repozytorium publiczne** – nigdy nie umieszczaj tu
   sekretów; ich miejsce jest w sekretach Cloudflare Pages / GitHub Actions).
 - Stos: **Astro 7** (wyjście statyczne) + wyspy **Solid 2** + **Tailwind CSS 4** + TypeScript.
-- Wyłącznie Bun do narzędzi i skryptów — bez poleceń npm/yarn/pnpm (`bun.lock` to plik blokady).
+- Wyłącznie Bun do narzędzi i skryptów – bez poleceń npm/yarn/pnpm (`bun.lock` to plik blokady).
 - Hosting: **Cloudflare Pages**, projekt `spokojnie` (`spokojnie.pages.dev`). Dopóki DNS domeny nie zostanie
   przeniesiony z Hostingera do Cloudflare (zadanie właściciela), produkcja działa pod `*.pages.dev`,
   a https://terapiaspokojnie.pl nadal serwuje starą stronę z kreatora Hostinger.
@@ -34,7 +34,7 @@ port pod Solid 2, v8, nie został jeszcze wydany). Zamiast tego:
 Zasady:
 
 - Wyspy `.tsx` są importowane **wyłącznie** z `src/islands/main.ts`, nigdy z frontmattera `.astro`
-  — działają tylko po stronie klienta.
+  – działają tylko po stronie klienta.
 - Każda wyspa musi mieć fallback bez JS z takim samym znacznikiem HTML i klasami, aby po jej
   zamontowaniu nic nie przeskakiwało.
 - Błędna lub nieznana wyspa nie może nigdy zepsuć strony: loader zostawia fallback na miejscu
@@ -60,16 +60,19 @@ bun run deploy       # build + wrangler pages deploy dist (wymaga wrangler login
 
 ## Konwencje
 
-- Adresy URL: `trailingSlash: 'never'` + `build.format: 'file'` — strona jest zaindeksowana bez
+- Adresy URL: `trailingSlash: 'never'` + `build.format: 'file'` – strona jest zaindeksowana bez
   końcowych ukośników; zachowuj zmigrowane trasy pod ich dokładnymi dotychczasowymi ścieżkami.
 - Adresy kanoniczne: używaj `pageUrl(Astro.url.pathname)` z `src/site.ts`, nigdy surowego
   `pathname` (strona główna ma nazwę `/index.html` w czasie budowania).
 - Treści są po polsku i zostały zmigrowane dosłownie z działającej strony. Nie wymyślaj faktów
-  o gabinecie — niezweryfikowane informacje oznaczaj jako `TODO(właściciel)`.
+  o gabinecie; niezweryfikowane informacje oznaczaj jako `TODO(właściciel)`.
+- Nigdy nie używaj długiego myślnika (pauzy em dash, U+2014) w treściach, szkicach ani komentarzach
+  w kodzie. Zamiast niego stosuj polską półpauzę (`–`, U+2013) lub naturalną interpunkcję
+  (kropkę, przecinek, dwukropek).
 - Tokeny projektowe znajdują się w `src/styles/tailwind.css` (`@theme`: palety sage / sand / ink,
   Inter dla tekstu głównego, Lora dla nagłówków). Używaj tokenów, bez kolorów wpisywanych doraźnie.
 - Port bezpośredniego serwera deweloperskiego (`dev:direct`) to **4321**. Nigdy nie zabijaj procesu
-  tylko dlatego, że port jest zajęty — sprawdź, co go zajmuje, użyj ponownie lub zgłoś konflikt.
+  tylko dlatego, że port jest zajęty – sprawdź, co go zajmuje, użyj ponownie lub zgłoś konflikt.
   Tylko właściciel może go zatrzymać.
 - Wbudowana przeglądarka na tej maszynie przechowuje nieaktualne service workery innego projektu
   (PWA STRIT Studio) na kilku originach `http://localhost:<port>`; serwują one błędną stronę.

@@ -98,7 +98,7 @@ function MobileNav(props: { links: readonly NavLink[]; currentPath: string; ctaI
       >
         <div class="overflow-hidden">
           <nav
-            class={`border-t border-sand-200 bg-surface-cream px-4 pt-4 pb-6 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+            class={`border-t border-sand-200 bg-surface-cream px-4 pt-8 pb-8 transition-transform duration-300 ease-out motion-reduce:transition-none ${
               open() ? 'translate-y-0' : '-translate-y-2'
             }`}
             aria-label="Nawigacja"
