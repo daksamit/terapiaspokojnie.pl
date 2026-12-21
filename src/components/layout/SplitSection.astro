@@ -52,7 +52,7 @@ const {
       variant === 'home' && 'lg:items-center',
     ]}
   >
-    <div class:list={[variant === 'home' ? 'lg:col-span-6 lg:col-start-2' : 'lg:col-span-8']}>
+    <div class:list={[variant === 'home' ? 'lg:col-span-6 lg:col-start-2' : 'lg:col-span-7']}>
       {
         eyebrow && (
           <p class="mb-2 text-xs font-medium tracking-wider text-brand-primary-text uppercase">
@@ -76,7 +76,7 @@ const {
       <div
         class:list={[
           'mt-6 space-y-5 text-base leading-relaxed',
-          variant === 'home' ? 'max-w-[446px] text-brand-teal lg:text-justify' : 'max-w-[796px] text-prod-ink',
+          variant === 'home' ? 'max-w-[446px] text-brand-teal lg:text-justify' : 'max-w-[680px] text-prod-ink',
         ]}
       >
         <slot />
@@ -95,20 +95,15 @@ const {
 
     <div
       class:list={[
-        variant === 'home' ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-4 lg:col-start-9 lg:pt-8',
+        variant === 'home' ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-5 lg:col-start-8 lg:pt-8',
       ]}
     >
-      <div
-        class:list={[
-          'overflow-hidden rounded-media bg-surface-cream',
-          variant === 'home' ? 'aspect-[491/405]' : 'aspect-[400/464]',
-        ]}
-      >
+      <div class="mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-media bg-surface-cream lg:max-w-none">
         <Picture
           src={image}
           formats={['avif', 'webp']}
           widths={[400, 640, 960]}
-          sizes={variant === 'home' ? '(min-width: 1024px) 491px, 100vw' : '(min-width: 1024px) 400px, 100vw'}
+          sizes="(min-width: 1024px) 480px, (min-width: 640px) 460px, 100vw"
           quality={84}
           loading={priority ? 'eager' : 'lazy'}
           fetchpriority={priority ? 'high' : undefined}

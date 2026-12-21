@@ -95,7 +95,7 @@ const firstSessionSteps = [
     step: '1',
     title: 'Wybór formy i terminu',
     description:
-      'Napisz przez formularz, e-mail lub WhatsApp. Możesz umówić 50-minutową konsultację albo krótsze, 25-minutowe spotkanie wstępne.',
+      'Napisz e-mail na kontakt@terapiaspokojnie.pl lub wiadomość na WhatsApp. Możesz umówić 50-minutową konsultację albo krótsze, 25-minutowe spotkanie wstępne.',
   },
   {
     step: '2',
@@ -124,8 +124,11 @@ const firstSessionSteps = [
     lead="Profesjonalna pomoc psychologiczna i terapia oparta na dowodach naukowych — w komfortowym otoczeniu, z Polski i z zagranicy."
     ctaLabel="Umów się teraz"
     ctaHref="/#zapiszsi"
+    secondaryCtaLabel="Zobacz cennik"
+    secondaryCtaHref="/cennik-psychoterapii"
     tagline="Zaufaj terapii popartej dowodami naukowymi"
-    backgroundImage={SITE_MEDIA.heroBg}
+    image={SITE_MEDIA.heroCorner}
+    imageAlt="Spokojny, słoneczny kącik z miękkim fotelem, filiżanką herbaty, notatnikiem i zieloną rośliną"
   />
 
   {/* 2. Dwukolumnowe pasmo O mnie */}
@@ -149,7 +152,7 @@ const firstSessionSteps = [
     <ul class="mt-4 space-y-1.5 text-sm text-prod-muted">
       <li>• Szkolenie 4-letnie CBT (Tercognitiva, rekomendowane przez PTTPB)</li>
       <li>• Doświadczenie kliniczne: OIK, OZSS, poradnia psychologiczno-pedagogiczna</li>
-      <li>• Tajemnica zawodowa zgodnie z Kodeksem Etycznym Psychologa PTP</li>
+      <li>• Tajemnica zawodowa (Kodeks Etyczny Psychologa PTP) i stała superwizja</li>
     </ul>
   </SplitSection>
 
@@ -250,16 +253,12 @@ const firstSessionSteps = [
   {/* 9. Rezerwacja sesji — ciemnozielone pasmo CTA */}
   <CtaBand heading="Rezerwacja sesji" alignBody="left" mutedBody={true}>
     <p>
-      Jeśli chcesz zarezerwować sesję lub dowiedzieć się więcej o możliwościach współpracy, jest to
-      możliwe poprzez{" "}
-      <a href="/#zapiszsi" class="text-surface-white underline decoration-surface-white/70 underline-offset-4 hover:decoration-surface-white">
-        formularz kontaktowy
-      </a>
-      , adres{" "}
+      Jeśli chcesz zarezerwować sesję lub dowiedzieć się więcej o możliwościach współpracy, napisz
+      bezpośrednio na adres{" "}
       <a href={`mailto:${CONTACT.email}`} class="text-surface-white underline decoration-surface-white/70 underline-offset-4 hover:decoration-surface-white">
-        e-mail
+        {CONTACT.email}
       </a>{" "}
-      oraz przez{" "}
+      lub przez{" "}
       <a
         href={CONTACT.whatsappHref}
         target="_blank"

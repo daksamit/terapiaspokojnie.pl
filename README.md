@@ -10,7 +10,7 @@ Statyczna strona w **Astro 7** z wyspami **Solid 2** i **Tailwind CSS 4**, wdra�
 
 ```sh
 bun install
-bun run dev          # przez portless → http://terapiaspokojnie.localhost:1355 (losowy port Astro, bez sudo)
+bun run dev          # przez portless → http://spokojnie.localhost:1355 (losowy port Astro, bez sudo)
 bun run dev:direct   # zwykły serwer deweloperski → http://localhost:4321 (działa zawsze)
 bun run build        # statyczny build → dist/
 bun run preview      # lokalny podgląd dist/
@@ -21,7 +21,7 @@ bun run fmt          # oxfmt
 
 Wyłącznie Bun — plikiem blokady jest `bun.lock`. Astro 7 wymaga Node ≥ 22.23.4.
 
-Jeśli `bun run dev` się uruchamia, ale `http://terapiaspokojnie.localhost:1355` odpowiada
+Jeśli `bun run dev` się uruchamia, ale `http://spokojnie.localhost:1355` odpowiada
 „No app registered”, oznacza to, że działający na maszynie daemon proxy portless jest starszy niż
 wersja `portless` w tym repozytorium (zaobserwowano: proxy 0.15.12, klient 0.18.1). Użyj
 `bun run dev:direct` albo zrestartuj daemon proxy wersją z repozytorium:
@@ -40,7 +40,7 @@ wersja `portless` w tym repozytorium (zaobserwowano: proxy 0.15.12, klient 0.18.
 ## Wdrożenie
 
 **CI (domyślnie):** `.github/workflows/deploy.yml` uruchamia się przy każdym pushu — `main` →
-produkcja (`terapiaspokojnie.pages.dev`), `develop` → podgląd (preview). Wymaga dwóch sekretów
+produkcja (`spokojnie.pages.dev`), `develop` → podgląd (preview). Wymaga dwóch sekretów
 repozytorium: `CLOUDFLARE_API_TOKEN` oraz `CLOUDFLARE_ACCOUNT_ID`.
 
 **Z linii poleceń:**
@@ -50,7 +50,7 @@ bunx wrangler login     # jednorazowo
 bun run deploy          # build + wrangler pages deploy dist
 ```
 
-Pierwsze wdrożenie tworzy projekt Pages `terapiaspokojnie`.
+Pierwsze wdrożenie tworzy projekt Pages `spokojnie`.
 
 **Domena produkcyjna:** https://terapiaspokojnie.pl jest nadal serwowana ze starego kreatora
 Hostinger. Skierowanie jej na Cloudflare oznacza przeniesienie całej strefy DNS (wraz ze skrzynką

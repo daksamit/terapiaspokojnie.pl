@@ -11,12 +11,19 @@ interface Props {
   /** Klucz w mapie ISLANDS (`src/islands/main.ts`). */
   name: string;
   class?: string;
+  /** Gdy `true`, wyspa montuje się wyłącznie przy `?preview=1`; domyślnie zostaje statyczny fallback. */
+  previewOnly?: boolean;
 }
 
-const { name, class: className, ...data } = Astro.props;
+const { name, class: className, previewOnly = false, ...data } = Astro.props;
 ---
 
-<div data-island={name} class={className} {...data}>
+<div
+  data-island={name}
+  data-preview-only={previewOnly ? 'true' : undefined}
+  class={className}
+  {...data}
+>
   <slot />
 </div>
 

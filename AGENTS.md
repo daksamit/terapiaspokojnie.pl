@@ -13,7 +13,7 @@ Nigdy nie twórz commitów, chyba że użytkownik wyraźnie o to poprosi.
   sekretów; ich miejsce jest w sekretach Cloudflare Pages / GitHub Actions).
 - Stos: **Astro 7** (wyjście statyczne) + wyspy **Solid 2** + **Tailwind CSS 4** + TypeScript.
 - Wyłącznie Bun do narzędzi i skryptów — bez poleceń npm/yarn/pnpm (`bun.lock` to plik blokady).
-- Hosting: **Cloudflare Pages**, projekt `terapiaspokojnie`. Dopóki DNS domeny nie zostanie
+- Hosting: **Cloudflare Pages**, projekt `spokojnie` (`spokojnie.pages.dev`). Dopóki DNS domeny nie zostanie
   przeniesiony z Hostingera do Cloudflare (zadanie właściciela), produkcja działa pod `*.pages.dev`,
   a https://terapiaspokojnie.pl nadal serwuje starą stronę z kreatora Hostinger.
 - Kanały kontaktu w `src/site.ts` to wyłącznie te, które gabinet publikuje publicznie. Nie dodawaj
@@ -48,7 +48,7 @@ Zasady:
 
 ```sh
 bun install
-bun run dev          # przez portless → http://terapiaspokojnie.localhost:1355
+bun run dev          # przez portless → http://spokojnie.localhost:1355
 bun run dev:direct   # zwykły serwer deweloperski → http://localhost:4321
 bun run build        # statyczny build → dist/
 bun run preview      # podgląd dist/

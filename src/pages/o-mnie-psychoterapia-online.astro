@@ -6,7 +6,7 @@ import ContactFormBand from '../components/layout/ContactFormBand.astro';
 import SplitSection from '../components/layout/SplitSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { buildBreadcrumbSchema, buildProfilePageSchema } from '../lib/schema';
-import { SITE } from '../site';
+import { EXTERNAL_PROFILES, SITE } from '../site';
 
 const portraitAsset = await getImage({ src: SITE_MEDIA.portrait, width: 800, format: 'jpeg', quality: 84 });
 const portraitUrl = new URL(portraitAsset.src, SITE.url).href;
@@ -84,6 +84,10 @@ const breadcrumbs = [
       <p class="mt-3">
         Obowiązuje mnie tajemnica zawodowa zgodna z Kodeksem Etycznym Psychologa Polskiego
         Towarzystwa Psychologicznego oraz zasadami etycznymi wykonywania zawodu psychoterapeuty.
+        Swoją pracę terapeutyczną poddaję stałej superwizji, co wspiera bezpieczeństwo i rzetelność
+        procesu terapeutycznego.
+      </p>
+      <p class="mt-3">
         Szczegóły oferty znajdziesz w{" "}
         <a
           href="/cennik-psychoterapii"
@@ -97,9 +101,17 @@ const breadcrumbs = [
           class="font-medium text-brand-primary-text underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-primary"
         >
           jak wygląda pierwsza sesja terapii CBT online
+        </a>
+        . Opinie klientów z dotychczasowej praktyki można również przeczytać na moim profilu w{" "}
+        <a
+          href={EXTERNAL_PROFILES.hedepy}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-brand-primary-text underline decoration-brand-primary/50 underline-offset-4 hover:text-brand-primary"
+        >
+          serwisie Hedepy
         </a>.
       </p>
-      {/* TODO(właściciel): dodać wzmiankę o stałej superwizji po potwierdzeniu */}
     </div>
   </SplitSection>
 

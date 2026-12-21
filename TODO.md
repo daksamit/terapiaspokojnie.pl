@@ -10,7 +10,7 @@ Kroki wyłącznie dla właściciela. Agent nie wykonuje żadnego z nich, chyba �
   1. Dodać sekrety repozytorium w GitHub → Settings → Secrets and variables → Actions:
      - `CLOUDFLARE_API_TOKEN` (uprawnienia: **Account → Cloudflare Pages → Edit**)
      - `CLOUDFLARE_ACCOUNT_ID`
-  2. Upewnić się, że projekt Pages `terapiaspokojnie` już istnieje w Cloudflare — nieinteraktywne CI nie zapyta o jego utworzenie (`bunx wrangler pages project create terapiaspokojnie --production-branch=main` albo Direct Upload w panelu Cloudflare).
+  2. Upewnić się, że projekt Pages `spokojnie` już istnieje w Cloudflare — nieinteraktywne CI nie zapyta o jego utworzenie (`bunx wrangler pages project create spokojnie --production-branch=main` albo Direct Upload w panelu Cloudflare).
   3. Odkomentować sekcję `push:` (`branches: [main, develop]`) w `.github/workflows/deploy.yml` (`main` → produkcja, `develop` → preview).
 - [ ] Sprawdzić adres `*.pages.dev` od początku do końca (desktop + telefon, wyspa menu, linki, 404).
 
@@ -24,20 +24,34 @@ Kroki wyłącznie dla właściciela. Agent nie wykonuje żadnego z nich, chyba �
 - [ ] Zdecydować o proponowanym brzmieniu `AGENTS.md` (wskaźnik wzorca → `PLAN.strit-regulamin.md` / `PLAN.strit-grafik-api.md`; dodać ten plan do „Active plans”; `userIgnoreFilters` nie jest ustawione w lokalnym `.obsidian/app.json`).
 - [ ] `CONTEXT.md` linie 24 oraz 39–42: wspomnieć o nowej stronie w `domains/` (zaplanowane na kamień milowy 2).
 
-## Zastępcze zasoby treści
+## Zastępcze zasoby treści i dalsze uzupełnienia
 
-- [ ] `public/favicon.svg` to znak zastępczy — podmienić na znak marki gabinetu.
-- [ ] Dostarczyć grafikę PNG 1200×630 dla `og:image` (obecnie brak docelowej grafiki).
+- [ ] `public/favicon.svg` + `public/apple-touch-icon.png` — wygenerowano tymczasową spójną ikonę „S” w palecie marki; podmienić na docelowy znak marki gabinetu po przygotowaniu.
+- [ ] `public/og-image.png` — wygenerowano tymczasową grafikę 1200×630 z logo i portretem; podmienić, jeśli pojawi się docelowa grafika od grafika.
+- [ ] `src/site.ts` (`EXTERNAL_PROFILES` / `SITE.sameAs`) — dodano profil Hedepy; dopisać pozostałe zewnętrzne profile po ich założeniu/weryfikacji (LinkedIn, ZnanyLekarz, Profil Firmy w Google, katalog PTTPB).
+- [ ] `drafts/` — przejrzeć merytorycznie szkice 3 podstron usługowych (`drafts/pages/`) oraz 5 wpisów blogowych (`drafts/blog/`), uzupełnić miejsca `TODO(właściciel)` i zatwierdzić przed publikacją.
 
-## Przełączenie domeny produkcyjnej (najpierw poczta — wyłącznie właściciel)
+## Transfer domeny do Hostido i przełączenie na Cloudflare (najpierw poczta — wyłącznie właściciel)
+
+> **Stan bieżący:** Domena `terapiaspokojnie.pl` jest w trakcie transferu od rejestratora **Hostinger** do **Hostido.pl**. **DNS nie został jeszcze przełączony na Cloudflare** (strefa nadal działa na Hostingerze). Nie zmieniać serwerów nazw (nameservers) przed zakończeniem transferu domeny.
+
+### Etap 1 — Dokończenie transferu domeny (`Hostinger → Hostido.pl`)
+
+- [ ] Dokończyć transfer rejestratora domeny `terapiaspokojnie.pl` z Hostingera do **Hostido.pl** (kod AuthInfo, potwierdzenie e-mailowe transferu, widoczność domeny jako aktywnej w panelu Hostido.pl).
+- [ ] Potwierdzić po transferze, że dotychczasowe serwery nazw i poczta (`kontakt@terapiaspokojnie.pl` na Hostingerze) nadal działają bez zmian (DNS nadal nieprzełączony na Cloudflare).
+
+### Etap 2 — Przeniesienie DNS do Cloudflare (najpierw poczta, strona nadal na Hostingerze)
 
 - [ ] Dodać strefę `terapiaspokojnie.pl` w Cloudflare.
-- [ ] Odtworzyć **każdy** rekord DNS z Hostinger hPanel: MX (`mx1`/`mx2.hostinger.com`), SPF, DKIM, DMARC, `autoconfig`/`autodiscover`, CAA. Usunąć wpis `builder-mail` z SPF.
-- [ ] Obniżyć wartości TTL i odczekać na propagację.
-- [ ] Zmienić serwery nazw (nameservers) u rejestratora.
+- [ ] Odtworzyć **każdy** rekord DNS z Hostinger hPanel: MX (`mx1`/`mx2.hostinger.com`), SPF, DKIM, DMARC, `autoconfig`/`autodiscover`, CAA (wszystkie rekordy pocztowe jako **DNS only / szara chmurka**). Usunąć wpis `builder-mail` z SPF.
+- [ ] Obniżyć wartości TTL (jeśli panel pozwala) i odczekać na propagację.
+- [ ] **Po zakończeniu transferu do Hostido:** zmienić serwery nazw (nameservers) w panelu **Hostido.pl** na przydzielone przez Cloudflare.
 - [ ] Zweryfikować wysyłkę i odbiór na skrzynce gabinetu z zewnętrznego konta oraz sprawdzić SPF/DKIM/DMARC.
-- [ ] Dopiero potem: dodać `terapiaspokojnie.pl` jako własną domenę Pages; dodać regułę przekierowania 301 `www → apex`.
-- [ ] Utrzymać aktywny plan pocztowy w Hostingerze (tam pozostaje skrzynka e-mail).
+
+### Etap 3 — Przełączenie strony na Cloudflare Pages
+
+- [ ] Dopiero po potwierdzeniu poczty: dodać `terapiaspokojnie.pl` oraz `www.terapiaspokojnie.pl` jako własne domeny w Cloudflare Pages; dodać regułę przekierowania 301 `www → apex`.
+- [ ] Utrzymać aktywny plan pocztowy w Hostingerze (tam pozostaje skrzynka e-mail; ewentualna migracja poczty na Hostido to osobny, późniejszy krok).
 - [ ] Po przełączeniu: zgłosić ponownie mapę witryny (sitemap), sprawdzić wyrywkowo stare adresy URL, poprosić o wpis uruchomieniowy w `wiki/log.md`.
 
 ## SEO i audyt
@@ -52,5 +66,5 @@ Kroki wyłącznie dla właściciela. Agent nie wykonuje żadnego z nich, chyba �
 ## Kolejne kamienie milowe (na życzenie)
 
 - [ ] M2 — migracja treści: `/o-mnie-psychoterapia-online`, `/cennik-psychoterapii`, `/blog-psychoterapia` + 3 wpisy, polityka prywatności, przekierowania dla 12 pozostałych adresów demo, mapa witryny.
-- [ ] M3 — formularz kontaktowy (wyspa Solid + Cloudflare Pages Function `/api/kontakt` przez Resend; zweryfikować `form.terapiaspokojnie.pl` w Resend, ustawić `RESEND_API_KEY`).
+- [ ] M3 — formularz kontaktowy: kod wdrożony (wyspa Solid `contact-form` + Cloudflare Pages Function `/api/kontakt` przez Resend); po stronie właściciela pozostaje zweryfikować `form.terapiaspokojnie.pl` w Resend i ustawić sekret `RESEND_API_KEY` w Cloudflare Pages.
 - [ ] M4 — pełna weryfikacja i przekazanie.

@@ -2,6 +2,15 @@
  * Globalne fakty o stronie. Umieszczaj tu wyłącznie informacje, które gabinet
  * już publikuje na terapiaspokojnie.pl — nigdy nie dodawaj prywatnych danych.
  */
+/**
+ * Publiczne profile zewnętrzne gabinetu.
+ * TODO(właściciel): dodać pozostałe profile po ich założeniu/weryfikacji
+ * (np. LinkedIn, ZnanyLekarz, Profil Firmy w Google, katalog PTTPB).
+ */
+export const EXTERNAL_PROFILES = {
+  hedepy: 'https://hedepy.pl/znajdz-terapeute/katarzyna-koziol',
+} as const;
+
 export const SITE = {
   name: 'Spokojnie',
   url: 'https://terapiaspokojnie.pl',
@@ -15,10 +24,10 @@ export const SITE = {
     'Psychoterapia poznawczo-behawioralna (CBT) online dla dorosłych. Pomoc w lęku, depresji, stresie i kryzysach. 50-minutowe sesje z Polski i zagranicy.',
   defaultOgImageAlt: 'Spokojnie – psychoterapia poznawczo-behawioralna (CBT) online, mgr Katarzyna Kozioł',
   /**
-   * Zweryfikowane profile zewnętrzne (ZnanyLekarz, LinkedIn, Profil Firmy w Google).
-   * TODO(właściciel): dodać zweryfikowane adresy URL profili zewnętrznych do schema.org `sameAs`.
+   * Zweryfikowane profile zewnętrzne w schema.org `sameAs`.
+   * TODO(właściciel): dopisać pozostałe profile po weryfikacji (ZnanyLekarz, LinkedIn, Profil Firmy w Google, PTTPB).
    */
-  sameAs: [] as readonly string[],
+  sameAs: [EXTERNAL_PROFILES.hedepy] as readonly string[],
 } as const;
 
 /** Kanały kontaktu publikowane przez gabinet na działającej stronie. */
@@ -104,11 +113,11 @@ export const HEADER_CTA: NavItem = {
 
 /** Daty ostatnich istotnych aktualizacji treści tras statycznych (używane w sitemap.xml). */
 export const PAGE_LASTMOD: Readonly<Record<string, string>> = {
-  '/': '2026-11-27',
-  '/o-mnie-psychoterapia-online': '2026-11-27',
-  '/cennik-psychoterapii': '2026-11-27',
-  '/blog-psychoterapia': '2026-11-27',
-  '/polityka-prywatnosci': '2026-11-27',
+  '/': '2026-12-21',
+  '/o-mnie-psychoterapia-online': '2026-12-21',
+  '/cennik-psychoterapii': '2026-12-21',
+  '/blog-psychoterapia': '2026-12-21',
+  '/polityka-prywatnosci': '2026-12-21',
 };
 
 /** Opublikowany katalog usług (jedno źródło prawdy dla Cennika i JSON-LD OfferCatalog). */
@@ -158,11 +167,7 @@ export const SERVICES_CATALOG: readonly ServiceOffer[] = [
   },
 ];
 
-/**
- * Najczęściej zadawane pytania oparte wyłącznie na faktach opublikowanych na stronie.
- * TODO(właściciel): po potwierdzeniu można dodać pytanie o zasady odwoływania sesji (np. 24h przed terminem)
- * oraz informację o stałej superwizji.
- */
+/** Najczęściej zadawane pytania oparte wyłącznie na faktach opublikowanych i potwierdzonych przez gabinet. */
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'Czy trzeba się przygotować do pierwszej sesji terapii online?',
@@ -185,9 +190,19 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       'Płatność za sesje możliwa jest przelewem bankowym lub przez BLIK. Na życzenie wystawiam faktury. Dla osób w trudnej sytuacji finansowej oraz studentów dostępna jest ograniczona liczba konsultacji niskopłatnych (od 100 zł).',
   },
   {
+    question: 'Jakie są zasady odwoływania lub przekładania sesji?',
+    answer:
+      'Spotkanie można bezpłatnie odwołać lub przełożyć najpóźniej do 24 godzin przed umówionym terminem. W przypadku opłaconej wcześniej sesji zwrot środków następuje przelewem lub BLIK-iem w ciągu maksymalnie 3 dni od podania numeru konta lub numeru telefonu.',
+  },
+  {
     question: 'Czy mogę korzystać z terapii po polsku, mieszkając za granicą?',
     answer:
       'Tak — wszystkie sesje odbywają się w 100% online po polsku, niezależnie od kraju zamieszkania. W terapii indywidualnej CBT spotkania odbywają się standardowo raz w tygodniu i trwają 50 minut.',
+  },
+  {
+    question: 'Czy spotkania objęte są tajemnicą zawodową i superwizją?',
+    answer:
+      'Tak. Obowiązuje mnie tajemnica zawodowa zgodna z Kodeksem Etycznym Psychologa Polskiego Towarzystwa Psychologicznego oraz zasadami etycznymi zawodu psychoterapeuty, a swoją pracę terapeutyczną poddaję stałej superwizji.',
   },
 ];
 

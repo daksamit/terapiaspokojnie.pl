@@ -13,11 +13,12 @@ const PANEL_ID = 'mobile-nav-panel';
 function MobileNav(props: { links: readonly NavLink[]; currentPath: string }) {
   const [open, setOpen] = createSignal(false);
   let trigger: HTMLButtonElement | undefined;
+  let panel: HTMLDivElement | undefined;
 
   const navItems = () => props.links.slice(0, -1);
   const ctaItem = () => props.links[props.links.length - 1];
 
-  // Gdy menu jest otwarte, Escape je zamyka i przywraca fokus na przycisk.
+  // Gdy menu jest otwarte: Escape zamyka i przywraca fokus, a kliknięcie poza panelem/przyciskiem zamyka menu.
   createEffect(
     () => open(),
     (isOpen) => {
@@ -27,8 +28,27 @@ function MobileNav(props: { links: readonly NavLink[]; currentPath: string }) {
         setOpen(false);
         trigger?.focus();
       };
+      const onPointerDown = (event: PointerEvent) => {
+        const target = event.target as Node | null;
+        if (!target) return;
+        if (trigger?.contains(target) || panel?.contains(target)) return;
+        setOpen(false);
+      };
       document.addEventListener('keydown', onKeyDown);
-      return () => document.removeEventListener('keydown', onKeyDown);
+      document.addEventListener('pointerdown', onPointerDown);
+      return () => {
+        document.removeEventListener('keydown', onKeyDown);
+        document.removeEventListener('pointerdown', onPointerDown);
+      };
+    },
+  );
+
+  // Zarządzaj atrybutem `inert`, gdy panel jest zwinięty, aby ukryte linki nie zbierały fokusu klawiatury.
+  createEffect(
+    () => open(),
+    (isOpen) => {
+      if (!panel) return;
+      panel.inert = !isOpen;
     },
   );
 
@@ -39,50 +59,96 @@ function MobileNav(props: { links: readonly NavLink[]; currentPath: string }) {
           trigger = el;
         }}
         type="button"
-        class="inline-flex items-center rounded-full border border-prod-border bg-surface-white px-4 py-2 text-sm font-medium text-prod-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-prod-border bg-surface-white text-prod-ink transition-colors hover:border-brand-primary hover:text-brand-primary-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+        aria-label={open() ? 'Zamknij menu' : 'Otwórz menu'}
         aria-expanded={open() ? 'true' : 'false'}
         aria-controls={PANEL_ID}
         onClick={() => setOpen((value) => !value)}
       >
-        {open() ? 'Zamknij menu' : 'Menu'}
+        <span aria-hidden="true" class="relative block h-5 w-5">
+          <span
+            class={`absolute top-1/2 left-0.5 -mt-[1px] h-[1.8px] w-4 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+              open() ? 'translate-y-0 rotate-45' : '-translate-y-[5px] rotate-0'
+            }`}
+          />
+          <span
+            class={`absolute top-1/2 left-0.5 -mt-[1px] h-[1.8px] w-4 rounded-full bg-current transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none ${
+              open() ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
+            }`}
+          />
+          <span
+            class={`absolute top-1/2 left-0.5 -mt-[1px] h-[1.8px] w-4 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none ${
+              open() ? 'translate-y-0 -rotate-45' : 'translate-y-[5px] rotate-0'
+            }`}
+          />
+        </span>
       </button>
-      <Show when={open()}>
-        <nav
-          id={PANEL_ID}
-          class="absolute inset-x-0 top-full z-30 border-t border-sand-200 bg-surface-cream px-4 pt-4 pb-6 shadow-md"
-          aria-label="Nawigacja"
-        >
-          <ul class="flex flex-col items-end gap-5">
-            <For each={navItems()}>
-              {(link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    aria-current={props.currentPath === link.href ? 'page' : undefined}
-                    class="block py-1 text-base text-prod-ink hover:text-brand-primary-text focus-visible:outline-2 focus-visible:outline-brand-primary"
-                    onClick={() => setOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              )}
-            </For>
-            <Show when={ctaItem()}>
-              {(cta) => (
-                <li class="pt-1">
-                  <a
-                    href={cta().href}
-                    class="inline-flex items-center justify-center rounded-full bg-brand-accent px-9 py-3.5 text-base font-normal text-surface-white hover:bg-brand-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-                    onClick={() => setOpen(false)}
-                  >
-                    {cta().label}
-                  </a>
-                </li>
-              )}
-            </Show>
-          </ul>
-        </nav>
-      </Show>
+
+      <div
+        ref={(el) => {
+          panel = el;
+        }}
+        id={PANEL_ID}
+        aria-hidden={open() ? 'false' : 'true'}
+        class={`absolute inset-x-0 top-full z-30 grid transition-[grid-template-rows,opacity,box-shadow] duration-300 ease-out motion-reduce:transition-none ${
+          open()
+            ? 'pointer-events-auto grid-rows-[1fr] opacity-100 shadow-md'
+            : 'pointer-events-none grid-rows-[0fr] opacity-0 shadow-none'
+        }`}
+      >
+        <div class="overflow-hidden">
+          <nav
+            class={`border-t border-sand-200 bg-surface-cream px-4 pt-4 pb-6 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+              open() ? 'translate-y-0' : '-translate-y-2'
+            }`}
+            aria-label="Nawigacja"
+          >
+            <ul class="flex flex-col items-center gap-4 text-center">
+              <For each={navItems()}>
+                {(link) => (
+                  <li class="w-full">
+                    <a
+                      href={link.href}
+                      aria-current={props.currentPath === link.href ? 'page' : undefined}
+                      class={`inline-block py-1.5 text-base text-prod-ink transition-colors hover:text-brand-primary-text focus-visible:outline-2 focus-visible:outline-brand-primary ${
+                        props.currentPath === link.href
+                          ? 'font-medium underline decoration-brand-accent decoration-2 underline-offset-8'
+                          : ''
+                      }`}
+                      onClick={() => setOpen(false)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                )}
+              </For>
+              <Show when={ctaItem()}>
+                {(cta) => (
+                  <li class="pt-2">
+                    <a
+                      href={cta().href}
+                      class="inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-accent px-9 py-3.5 text-base font-normal text-surface-white transition-colors hover:bg-brand-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                      onClick={() => setOpen(false)}
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="h-4 w-4 shrink-0">
+                        <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                        <path
+                          d="M4.5 7.5 12 13l7.5-5.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>{cta().label}</span>
+                    </a>
+                  </li>
+                )}
+              </Show>
+            </ul>
+          </nav>
+        </div>
+      </div>
     </>
   );
 }

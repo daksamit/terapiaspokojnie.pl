@@ -1,7 +1,4 @@
 ---
-import { getImage } from 'astro:assets';
-
-import { SITE_MEDIA } from '../assets/media';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
@@ -40,13 +37,10 @@ const {
 
 const canonical = pageUrl(Astro.url.pathname);
 
-// Domyślny obraz podglądu w social mediach (1200×630), gdy strona nie podaje własnego.
-const defaultOg = !ogImage
-  ? await getImage({ src: SITE_MEDIA.heroBg, width: 1200, height: 630, format: 'jpeg', quality: 82 })
-  : undefined;
-
-const resolvedOgPath = ogImage ?? defaultOg?.src;
-const absoluteOgImage = resolvedOgPath ? new URL(resolvedOgPath, SITE.url).href : undefined;
+// Domyślny obraz podglądu w social mediach (1200×630 PNG).
+// TODO(właściciel): public/og-image.png to wersja wygenerowana pod paletę Spokojnie — podmienić po przygotowaniu docelowej grafiki.
+const resolvedOgPath = ogImage ?? '/og-image.png';
+const absoluteOgImage = new URL(resolvedOgPath, SITE.url).href;
 const resolvedOgAlt = ogImageAlt ?? SITE.defaultOgImageAlt;
 ---
 
@@ -85,6 +79,7 @@ const resolvedOgAlt = ogImageAlt ?? SITE.defaultOgImageAlt;
     {absoluteOgImage && <meta name="twitter:image:alt" content={resolvedOgAlt} />}
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     {
       jsonLd.map((node) => (
         <script is:inline type="application/ld+json" set:html={serializeJsonLd(node)} />
@@ -99,7 +94,7 @@ const resolvedOgAlt = ogImageAlt ?? SITE.defaultOgImageAlt;
       Przejdź do treści
     </a>
     <Header />
-    <main id="tresc" class="flex-1">
+    <main id="tresc" class="vt-main flex-1">
       <slot />
     </main>
     <Footer />

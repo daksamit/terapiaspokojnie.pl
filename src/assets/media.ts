@@ -9,6 +9,7 @@ import blogPierwszaSesjaCover from './blog-pierwsza-sesja-cover.jpg';
 import contactAboutBg from './contact-about-bg.jpg';
 import contactBlogBg from './contact-blog-bg.jpg';
 import heroBg from './hero-bg.jpg';
+import heroCorner from './hero-corner.jpg';
 import katarzynaKoziol from './katarzyna-koziol.jpg';
 import logo from './logo.png';
 import serviceIndywidualna from './service-indywidualna.jpg';
@@ -19,6 +20,7 @@ export const SITE_MEDIA = {
   logo,
   portrait: katarzynaKoziol,
   heroBg,
+  heroCorner,
   serviceIndywidualna,
   serviceWsparcie,
   serviceRodzicielskie,

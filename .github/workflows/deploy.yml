@@ -1,9 +1,9 @@
 name: Deploy to Cloudflare Pages
 
 # Currently manual-only (`workflow_dispatch`) until Cloudflare secrets and the
-# `terapiaspokojnie` Pages project are configured. Once ready, uncomment `push`
-# below so `main` deploys to production (`terapiaspokojnie.pages.dev`) and
-# `develop` deploys to preview (`develop.terapiaspokojnie.pages.dev`).
+# `spokojnie` Pages project are configured. Once ready, uncomment `push`
+# below so `main` deploys to production (`spokojnie.pages.dev`) and
+# `develop` deploys to preview (`develop.spokojnie.pages.dev`).
 
 on:
   workflow_dispatch:
@@ -44,4 +44,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=terapiaspokojnie --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }} --commit-dirty=true
+          command: pages deploy dist --project-name=spokojnie --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }} --commit-dirty=true

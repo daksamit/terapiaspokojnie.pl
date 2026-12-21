@@ -2,13 +2,13 @@
 import { CONTACT } from '../site';
 ---
 
-{/* Spokojny, statyczny pływający przycisk bezpośredniego kontaktu na WhatsApp (bez JS i skryptów zewnętrznych). */}
+{/* Spokojny, statyczny pływający przycisk bezpośredniego kontaktu na WhatsApp (na mobile ikona jest w górnym pasku). */}
 <a
   href={CONTACT.whatsappHref}
   target="_blank"
   rel="noopener noreferrer"
   aria-label="Napisz na WhatsApp — bezpośredni kontakt"
-  class="fixed right-4 bottom-4 z-40 inline-flex min-h-[52px] min-w-[52px] items-center justify-center gap-2.5 rounded-full border border-surface-cream/20 bg-sage-600 px-3.5 text-sm font-medium text-surface-white shadow-lg transition-colors hover:bg-surface-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:px-5 md:right-6 md:bottom-6 print:hidden"
+  class="vt-whatsapp fixed right-6 bottom-6 z-40 hidden min-h-[52px] min-w-[52px] items-center justify-center gap-2.5 rounded-full border border-surface-cream/20 bg-sage-600 px-5 text-sm font-medium text-surface-white shadow-lg transition-colors hover:bg-surface-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary md:inline-flex print:hidden"
 >
   <svg
     aria-hidden="true"

@@ -23,16 +23,17 @@ const breadcrumbs = [
       Polityka prywatności
     </h1>
 
-    <p class="mt-4 text-sm text-prod-muted">Ostatnia aktualizacja: listopad 2026</p>
+    <p class="mt-4 text-sm text-prod-muted">Ostatnia aktualizacja: grudzień 2026</p>
 
     <article class="article-prose mt-10">
       <h2>1. Administrator danych osobowych</h2>
       <p>
         Administratorem danych osobowych przetwarzanych w związku z korzystaniem ze strony{" "}
         <strong>terapiaspokojnie.pl</strong> jest <strong>Katarzyna Kozioł</strong>, prowadząca
-        praktykę psychologiczną i psychoterapeutyczną „Spokojnie”.
+        działalność gospodarczą pod firmą <strong>Katarzyna Kozioł psychoterapia</strong> (praktyka
+        psychologiczna i psychoterapeutyczna „Spokojnie”), ul. Zagumnie 106B, 33-100 Tarnów, NIP:
+        9930711444, REGON: 542878148.
       </p>
-      {/* TODO(właściciel): uzupełnić pełne dane rejestrowe działalności (nazwa firmy, adres, NIP) przed przełączeniem domeny */}
       <p>
         Dane kontaktowe administratora:{" "}
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, tel.{" "}
@@ -76,7 +77,8 @@ const breadcrumbs = [
         dostawców infrastruktury:
       </p>
       <ul>
-        <li>hosting statycznej strony internetowej (Cloudflare Pages),</li>
+        <li>hosting statycznej strony internetowej oraz obsługa techniczna formularza (Cloudflare Pages),</li>
+        <li>usługa przekazywania wiadomości wysłanych przez formularz kontaktowy (Resend),</li>
         <li>dostawcę poczty elektronicznej obsługującej adres {CONTACT.email},</li>
         <li>
           Google Meet — w przypadku umówionych sesji wideokonsultacyjnych online (link do spotkania
