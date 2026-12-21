@@ -14,7 +14,7 @@ const portraitUrl = new URL(portraitAsset.src, SITE.url).href;
 const portraitPreload = await buildWebpPreload(
   SITE_MEDIA.portrait,
   [400, 640, 960],
-  '(min-width: 1024px) 480px, (min-width: 640px) 460px, calc(100vw - 2rem)',
+  '(min-width: 1024px) 480px, (min-width: 640px) 460px, calc(100vw - 3rem)',
   76,
 );
 

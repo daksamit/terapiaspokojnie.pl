@@ -27,7 +27,7 @@ const ogImage = media
   ? await getImage({ src: media.cover, width: 1200, height: 630, format: 'jpeg', quality: 82 })
   : undefined;
 const bodyPreload = media
-  ? await buildWebpPreload(media.body, [480, 812, 1200], '(min-width: 840px) 812px, calc(100vw - 2rem)', 76)
+  ? await buildWebpPreload(media.body, [480, 812, 1200], '(min-width: 840px) 812px, calc(100vw - 3rem)', 76)
   : undefined;
 
 const articleUrl = pageUrl(`/${post.slug}`);
@@ -111,7 +111,7 @@ const relatedPosts = BLOG_POSTS.filter((entry) => entry.slug !== post.slug);
           <ProgressivePicture
             src={media.body}
             widths={[480, 812, 1200]}
-            sizes="(min-width: 840px) 812px, calc(100vw - 2rem)"
+            sizes="(min-width: 840px) 812px, calc(100vw - 3rem)"
             quality={76}
             priority={true}
             alt={post.coverAlt}
