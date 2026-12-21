@@ -1,11 +1,13 @@
 ---
-import { Picture, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 
 import { BLOG_MEDIA, SITE_MEDIA } from '../assets/media';
+import ProgressivePicture from '../components/ProgressivePicture.astro';
 import ActionButton from '../components/layout/ActionButton.astro';
 import Band from '../components/layout/Band.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 import CtaBand from '../components/layout/CtaBand.astro';
+import { buildWebpPreload } from '../lib/lqip';
 import { buildBlogPostingSchema, buildBreadcrumbSchema } from '../lib/schema';
 import { BLOG_POSTS, type BlogPostMeta, SITE, pageUrl } from '../site';
 import BaseLayout from './BaseLayout.astro';
@@ -23,6 +25,9 @@ const { post } = Astro.props;
 const media = BLOG_MEDIA[post.slug];
 const ogImage = media
   ? await getImage({ src: media.cover, width: 1200, height: 630, format: 'jpeg', quality: 82 })
+  : undefined;
+const bodyPreload = media
+  ? await buildWebpPreload(media.body, [480, 812, 1200], '(min-width: 840px) 812px, calc(100vw - 2rem)', 76)
   : undefined;
 
 const articleUrl = pageUrl(`/${post.slug}`);
@@ -51,6 +56,19 @@ const relatedPosts = BLOG_POSTS.filter((entry) => entry.slug !== post.slug);
     buildBreadcrumbSchema(breadcrumbs),
   ]}
 >
+  {
+    bodyPreload && (
+      <link
+        slot="head"
+        rel="preload"
+        as="image"
+        type={bodyPreload.type}
+        imagesrcset={bodyPreload.srcset}
+        imagesizes={bodyPreload.sizes}
+        fetchpriority="high"
+      />
+    )
+  }
   <Band surface="white" container="article-header" innerClass="pt-6 pb-8 text-center md:pt-10 lg:pb-[45px]">
     <div class="mb-8 md:mb-10">
       <Breadcrumbs items={breadcrumbs} />
@@ -89,16 +107,15 @@ const relatedPosts = BLOG_POSTS.filter((entry) => entry.slug !== post.slug);
   <Band surface="white" container="article" innerClass="pb-16">
     {
       media && (
-        <figure class="mb-10 overflow-hidden rounded-media bg-surface-cream">
-          <Picture
+        <figure class="mb-10">
+          <ProgressivePicture
             src={media.body}
-            formats={['avif', 'webp']}
             widths={[480, 812, 1200]}
-            sizes="(min-width: 840px) 812px, 100vw"
-            quality={82}
-            loading="eager"
-            fetchpriority="high"
+            sizes="(min-width: 840px) 812px, calc(100vw - 2rem)"
+            quality={76}
+            priority={true}
             alt={post.coverAlt}
+            wrapperClass="rounded-media bg-surface-cream"
             class="h-[240px] w-full object-cover md:h-[344px]"
           />
         </figure>
@@ -114,19 +131,16 @@ const relatedPosts = BLOG_POSTS.filter((entry) => entry.slug !== post.slug);
       aria-label="O autorce"
       class="mt-14 flex flex-col items-start gap-6 rounded-media border border-sand-200 bg-surface-cream p-6 sm:flex-row sm:items-center sm:p-8"
     >
-      <div class="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-sand-200">
-        <Picture
-          src={SITE_MEDIA.portrait}
-          formats={['avif', 'webp']}
-          widths={[80, 160]}
-          sizes="80px"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-          alt="mgr Katarzyna Kozioł – psychoterapeutka CBT online"
-          class="h-full w-full object-cover object-top"
-        />
-      </div>
+      <ProgressivePicture
+        src={SITE_MEDIA.portrait}
+        widths={[80, 160]}
+        sizes="80px"
+        quality={76}
+        objectPosition="top"
+        alt="mgr Katarzyna Kozioł – psychoterapeutka CBT online"
+        wrapperClass="h-20 w-20 shrink-0 rounded-full bg-sand-200"
+        class="h-full w-full object-cover object-top"
+      />
       <div class="space-y-2">
         <p class="text-xs font-medium tracking-wider text-brand-primary-text uppercase">Autorka artykułu</p>
         <p class="font-display text-xl font-semibold text-prod-ink">{SITE.personTitle}</p>

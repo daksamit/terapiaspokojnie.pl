@@ -20,6 +20,8 @@ const ctaIcon = BOOKING.enabled ? 'calendar' : 'mail';
     <Island
       name="mobile-nav"
       class="justify-self-start md:hidden"
+      data-media="(max-width: 767px)"
+      data-defer="idle"
       data-links={JSON.stringify(mobileLinks)}
       data-current={currentPath}
       data-cta-icon={ctaIcon}

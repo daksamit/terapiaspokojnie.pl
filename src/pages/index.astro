@@ -12,11 +12,18 @@ import HeroBand from '../components/layout/HeroBand.astro';
 import ServiceGrid, { type ServiceHighlight, type ServiceItem } from '../components/layout/ServiceGrid.astro';
 import SplitSection from '../components/layout/SplitSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildWebpPreload } from '../lib/lqip';
 import { buildFaqSchema, buildSiteGraph } from '../lib/schema';
 import { BLOG_POSTS, BOOKING, CONTACT, FAQ_ITEMS, SITE } from '../site';
 
 const portraitAsset = await getImage({ src: SITE_MEDIA.portrait, width: 800, format: 'jpeg', quality: 84 });
 const portraitUrl = new URL(portraitAsset.src, SITE.url).href;
+const heroPreload = await buildWebpPreload(
+  SITE_MEDIA.heroCorner,
+  [480, 720, 1080],
+  '(min-width: 1024px) 580px, calc(100vw - 2rem)',
+  74,
+);
 
 const services: readonly ServiceItem[] = [
   {
@@ -95,7 +102,7 @@ const firstSessionSteps = [
     step: '1',
     title: 'Wybór formy i terminu',
     description: BOOKING.enabled
-      ? 'Wybierz rodzaj spotkania i dogodną godzinę w kalendarzu online — bez dzwonienia. Możesz umówić 50-minutową sesję albo krótsze, 25-minutowe spotkanie wstępne.'
+      ? 'Wybierz rodzaj spotkania i dogodną godzinę w kalendarzu online, bez dzwonienia. Możesz umówić 50-minutową sesję albo krótsze, 25-minutowe spotkanie wstępne.'
       : 'Napisz e-mail na kontakt@terapiaspokojnie.pl lub wiadomość na WhatsApp. Możesz umówić 50-minutową konsultację albo krótsze, 25-minutowe spotkanie wstępne.',
   },
   {
@@ -118,6 +125,15 @@ const firstSessionSteps = [
   description={SITE.description}
   jsonLd={[buildSiteGraph(portraitUrl), buildFaqSchema(FAQ_ITEMS)]}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type={heroPreload.type}
+    imagesrcset={heroPreload.srcset}
+    imagesizes={heroPreload.sizes}
+    fetchpriority="high"
+  />
   {/* 1. Pasmo Hero */}
   <HeroBand
     brandTitle={SITE.name}

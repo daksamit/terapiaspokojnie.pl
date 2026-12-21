@@ -49,6 +49,8 @@ const resolvedOgAlt = ogImageAlt ?? SITE.defaultOgImageAlt;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <slot name="head" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
@@ -99,5 +101,18 @@ const resolvedOgAlt = ogImageAlt ?? SITE.defaultOgImageAlt;
     </main>
     <Footer />
     <WhatsAppWidget />
+    <script is:inline>
+      for (const img of document.querySelectorAll('img.lqip-img')) {
+        if (img.complete) {
+          img.dataset.loaded = '';
+        } else {
+          const reveal = () => {
+            img.dataset.loaded = '';
+          };
+          img.addEventListener('load', reveal, { once: true });
+          img.addEventListener('error', reveal, { once: true });
+        }
+      }
+    </script>
   </body>
 </html>

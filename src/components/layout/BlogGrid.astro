@@ -1,8 +1,7 @@
 ---
-import { Picture } from 'astro:assets';
-
 import { BLOG_MEDIA } from '../../assets/media';
 import type { BlogPostMeta, BreadcrumbItem } from '../../site';
+import ProgressivePicture from '../ProgressivePicture.astro';
 import ActionButton from './ActionButton.astro';
 import Band from './Band.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
@@ -75,15 +74,18 @@ const {
             >
               <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-cream">
                 {media && (
-                  <Picture
+                  <ProgressivePicture
                     src={media.cover}
-                    formats={['avif', 'webp']}
                     widths={[400, 720, 1000]}
-                    sizes={columns === 3 ? '(min-width: 768px) 380px, 100vw' : '(min-width: 768px) 596px, 100vw'}
-                    quality={82}
-                    loading={headingLevel === 'h1' && index < 2 ? 'eager' : 'lazy'}
-                    decoding="async"
+                    sizes={
+                      columns === 3
+                        ? '(min-width: 768px) 380px, calc(100vw - 2rem)'
+                        : '(min-width: 768px) 596px, calc(100vw - 2rem)'
+                    }
+                    quality={74}
+                    priority={headingLevel === 'h1' && index < 2}
                     alt={post.coverAlt}
+                    wrapperClass="h-full w-full"
                     class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 )}

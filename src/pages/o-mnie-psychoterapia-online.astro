@@ -5,11 +5,18 @@ import { SITE_MEDIA } from '../assets/media';
 import ContactFormBand from '../components/layout/ContactFormBand.astro';
 import SplitSection from '../components/layout/SplitSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildWebpPreload } from '../lib/lqip';
 import { buildBreadcrumbSchema, buildProfilePageSchema } from '../lib/schema';
 import { EXTERNAL_PROFILES, SITE } from '../site';
 
 const portraitAsset = await getImage({ src: SITE_MEDIA.portrait, width: 800, format: 'jpeg', quality: 84 });
 const portraitUrl = new URL(portraitAsset.src, SITE.url).href;
+const portraitPreload = await buildWebpPreload(
+  SITE_MEDIA.portrait,
+  [400, 640, 960],
+  '(min-width: 1024px) 480px, (min-width: 640px) 460px, calc(100vw - 2rem)',
+  76,
+);
 
 const breadcrumbs = [
   { name: 'Strona główna', href: '/' },
@@ -22,6 +29,15 @@ const breadcrumbs = [
   description="Poznaj mgr Katarzynę Kozioł – psycholożkę i psychoterapeutkę CBT w trakcie szkolenia (Tercognitiva/PTTPB). Doświadczenie z OIK, OZSS i poradni."
   jsonLd={[buildProfilePageSchema(portraitUrl), buildBreadcrumbSchema(breadcrumbs)]}
 >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    type={portraitPreload.type}
+    imagesrcset={portraitPreload.srcset}
+    imagesizes={portraitPreload.sizes}
+    fetchpriority="high"
+  />
   {/* 1. Poznajmy się + Kwalifikacje + portret */}
   <SplitSection
     variant="about"
