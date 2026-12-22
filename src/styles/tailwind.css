@@ -307,3 +307,9 @@ html.js .lqip-img:not([data-loaded]) {
     transition: none;
   }
 }
+
+/* Test A/B logo w nagłówku (wariant A domyślny i bez JS, wariant B przez html[data-ab-logo="b"]) */
+html:not([data-ab-logo='b']) [data-logo-variant='b'],
+html[data-ab-logo='b'] [data-logo-variant='a'] {
+  display: none;
+}

@@ -1,29 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#f7f4ea" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 28" fill="none">
+  <path d="M 20 26.5 V 11" stroke="#388762" stroke-width="2" stroke-linecap="round" />
   <path
-    d="M 15.4 19.6 C 10.8 20.2, 7.2 23, 5.8 27.2 C 10.4 26.6, 14 24, 15.4 19.6 Z"
-    fill="#8ac9a8"
-    fill-opacity="0.85"
-  />
-  <path
-    d="M 16.6 19.6 C 21.2 20.2, 24.8 23, 26.2 27.2 C 21.6 26.6, 18 24, 16.6 19.6 Z"
-    fill="#8ac9a8"
-    fill-opacity="0.85"
-  />
-  <path
-    d="M 15.6 19.8 C 9.2 19, 4.6 14.8, 3.8 9.2 C 9.6 10, 14 14, 15.6 19.8 Z"
+    d="M 20 22.5 C 10.5 21.5, 4.5 16, 4.5 9.5 C 12.5 10.5, 19 15.5, 20 22.5 Z"
     fill="#388762"
-    fill-opacity="0.82"
+    fill-opacity="0.16"
+    stroke="#388762"
+    stroke-width="1.9"
+    stroke-linejoin="round"
   />
   <path
-    d="M 16.4 19.8 C 22.8 19, 27.4 14.8, 28.2 9.2 C 22.4 10, 18 14, 16.4 19.8 Z"
+    d="M 20 22.5 C 29.5 21.5, 35.5 16, 35.5 9.5 C 27.5 10.5, 21 15.5, 20 22.5 Z"
     fill="#388762"
-    fill-opacity="0.82"
+    fill-opacity="0.16"
+    stroke="#388762"
+    stroke-width="1.9"
+    stroke-linejoin="round"
   />
-  <path
-    d="M 16 27.8 C 14.1 23, 14.1 16, 16 11.2 C 17.9 16, 17.9 23, 16 27.8 Z"
-    fill="#235740"
-    fill-opacity="0.95"
-  />
-  <path d="M 16 3.4 C 18.2 6, 18.4 8.8, 16 10.4 C 13.6 8.8, 13.8 6, 16 3.4 Z" fill="#c44900" />
+  <circle cx="20" cy="4.8" r="2.9" fill="#c44900" />
 </svg>

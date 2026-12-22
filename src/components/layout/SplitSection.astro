@@ -85,7 +85,7 @@ const {
       <div
         class:list={[
           'mt-6 space-y-5 text-base leading-relaxed',
-          variant === 'home' ? 'max-w-[446px] text-brand-teal lg:text-justify' : 'max-w-[680px] text-prod-ink',
+          variant === 'home' ? 'text-brand-teal lg:max-w-[446px] lg:text-justify' : 'text-prod-ink lg:max-w-[680px]',
         ]}
       >
         <slot />
@@ -115,7 +115,7 @@ const {
         priority={priority}
         objectPosition="top"
         alt={imageAlt}
-        wrapperClass="mx-auto aspect-[4/5] w-full max-w-[440px] rounded-media bg-surface-cream lg:max-w-none"
+        wrapperClass="aspect-[4/5] w-full rounded-media bg-surface-cream sm:mx-auto sm:max-w-[440px] lg:max-w-none"
         class="h-full w-full object-cover object-top"
       />
     </div>

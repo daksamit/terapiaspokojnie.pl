@@ -49,7 +49,29 @@ const resolvedOgAlt = ogImageAlt ?? SITE.defaultOgImageAlt;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        d.classList.add('js');
+        const q = new URLSearchParams(location.search).get('logo');
+        let v = q === 'a' || q === 'b' ? q : null;
+        if (v) {
+          try {
+            sessionStorage.setItem('spokojnie_ab_logo', v);
+          } catch {
+            /* ignoruj brak zapisu w sessionStorage */
+          }
+        } else {
+          try {
+            const s = sessionStorage.getItem('spokojnie_ab_logo');
+            if (s === 'a' || s === 'b') v = s;
+          } catch {
+            /* tryb prywatny bez dostępu do sessionStorage */
+          }
+        }
+        d.dataset.abLogo = v ?? 'a';
+      })();
+    </script>
     <slot name="head" />
     <title>{title}</title>
     <meta name="description" content={description} />
