@@ -1,15 +1,18 @@
 import { render } from '@solidjs/web';
 import { For, Show, createEffect, createSignal } from 'solid-js';
 
-import type { BookingEventType } from '../site';
+import type { BookingEnvironment, BookingEventType, BookingTarget } from '../site';
 import { isPreviewMode } from './preview';
 import type { IslandModule } from './types';
+
+type BookingEnvironments = Partial<Record<BookingEnvironment, BookingTarget>>;
 
 interface BookingCalendarProps {
   username: string;
   origin: string;
   embedOrigin: string;
   enabled: boolean;
+  environments: BookingEnvironments;
   events: readonly BookingEventType[];
 }
 
@@ -32,6 +35,7 @@ declare global {
 }
 
 const VALID_USERNAME_RE = /^[a-zA-Z0-9._-]{2,64}$/;
+const VALID_PREFIX_RE = /^[a-zA-Z0-9_-]{0,32}$/;
 
 let embedScriptPromise: Promise<void> | undefined;
 
@@ -122,20 +126,75 @@ function ensureCalBootstrap(embedOrigin: string): Promise<void> {
   return embedScriptPromise;
 }
 
-function resolveActiveUsername(defaultUsername: string, enabled: boolean): { username: string; overridden: boolean } {
-  if (typeof window === 'undefined' || enabled || !isPreviewMode()) {
-    return { username: defaultUsername, overridden: false };
+interface ResolvedBookingTarget {
+  env: BookingEnvironment;
+  username: string;
+  slugPrefix: string;
+  overridden: boolean;
+}
+
+function detectBookingEnvironment(hostname: string): BookingEnvironment {
+  const host = hostname.toLowerCase();
+  if (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '::1' ||
+    host === '[::1]' ||
+    host.endsWith('.localhost')
+  ) {
+    return 'local';
   }
-  const override = new URLSearchParams(window.location.search).get('cal')?.trim();
-  if (override && VALID_USERNAME_RE.test(override)) {
-    return { username: override, overridden: true };
+  if (host === 'spokojnie.pages.dev' || host.endsWith('.pages.dev')) {
+    return 'staging';
   }
-  return { username: defaultUsername, overridden: false };
+  return 'production';
+}
+
+function resolveBookingTarget(
+  defaultUsername: string,
+  environments: BookingEnvironments,
+  enabled: boolean,
+): ResolvedBookingTarget {
+  if (typeof window === 'undefined') {
+    return { env: 'production', username: defaultUsername, slugPrefix: '', overridden: false };
+  }
+
+  const env = detectBookingEnvironment(window.location.hostname);
+  const base = environments[env] ?? { username: defaultUsername, slugPrefix: '' };
+
+  if (enabled || !isPreviewMode()) {
+    return { env, username: base.username, slugPrefix: base.slugPrefix, overridden: false };
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const calOverride = params.get('cal')?.trim();
+  const hasPrefixParam = params.has('calPrefix');
+  const prefixOverride = params.get('calPrefix')?.trim() ?? '';
+
+  let username = base.username;
+  let slugPrefix = base.slugPrefix;
+  let overridden = false;
+
+  if (calOverride && VALID_USERNAME_RE.test(calOverride)) {
+    username = calOverride;
+    overridden = true;
+    if (!hasPrefixParam && calOverride !== base.username) {
+      slugPrefix = '';
+    }
+  }
+
+  if (hasPrefixParam && VALID_PREFIX_RE.test(prefixOverride)) {
+    slugPrefix = prefixOverride;
+    overridden = true;
+  }
+
+  return { env, username, slugPrefix, overridden };
 }
 
 function BookingCalendar(props: BookingCalendarProps) {
-  const resolved = resolveActiveUsername(props.username, props.enabled);
+  const resolved = resolveBookingTarget(props.username, props.environments, props.enabled);
   const activeUsername = resolved.username;
+  const activeSlugPrefix = resolved.slugPrefix;
   const isPreviewBannerVisible = () => !props.enabled && isPreviewMode();
 
   const [selectedSlug, setSelectedSlug] = createSignal<string | null>(null);
@@ -146,7 +205,8 @@ function BookingCalendar(props: BookingCalendarProps) {
 
   const selectedEvent = () => props.events.find((item) => item.slug === selectedSlug()) ?? null;
 
-  const eventHref = (slug: string) => `${props.origin.replace(/\/+$/, '')}/${activeUsername}/${slug}`;
+  const fullSlug = (slug: string) => `${activeSlugPrefix}${slug}`;
+  const eventHref = (slug: string) => `${props.origin.replace(/\/+$/, '')}/${activeUsername}/${fullSlug(slug)}`;
   const profileHref = () => `${props.origin.replace(/\/+$/, '')}/${activeUsername}`;
 
   const selectEvent = (slug: string) => {
@@ -205,7 +265,7 @@ function BookingCalendar(props: BookingCalendarProps) {
 
           nsApi('inline', {
             elementOrSelector: container,
-            calLink: `${activeUsername}/${slug}`,
+            calLink: `${activeUsername}/${fullSlug(slug)}`,
             config: {
               layout: 'month_view',
               theme: 'light',
@@ -231,24 +291,15 @@ function BookingCalendar(props: BookingCalendarProps) {
     <div>
       <Show when={isPreviewBannerVisible()}>
         <div class="mb-6 rounded-input border border-sage-200 bg-sage-50 px-4 py-3 text-center text-xs leading-relaxed text-brand-primary-text">
-          <span class="font-semibold">Tryb podglądu kalendarza (?preview=1)</span>
-          <Show
-            when={resolved.overridden}
-            fallback={
-              <>
-                {' '}
-                – po założeniu konta na Cal.com przetestuj je od razu przez{' '}
-                <code class="rounded bg-surface-white px-1.5 py-0.5 text-prod-ink">
-                  ?preview=1&amp;cal=twoja-nazwa
-                </code>{' '}
-                lub wpisz nazwę w <code class="rounded bg-surface-white px-1.5 py-0.5 text-prod-ink">src/site.ts</code>.
-              </>
-            }
-          >
-            {' '}
-            – testujesz konto Cal.com:{' '}
-            <code class="rounded bg-surface-white px-1.5 py-0.5 text-prod-ink">{activeUsername}</code>.
-          </Show>
+          <span class="font-semibold">Tryb podglądu kalendarza (?preview=1)</span> – środowisko{' '}
+          <code class="rounded bg-surface-white px-1.5 py-0.5 text-prod-ink">{resolved.env}</code>:{' '}
+          <code class="rounded bg-surface-white px-1.5 py-0.5 text-prod-ink">
+            {activeUsername}/{activeSlugPrefix}*
+          </code>
+          <Show when={resolved.overridden}> (nadpisane przez URL)</Show>. Testowe nadpisanie:{' '}
+          <code class="rounded bg-surface-white px-1.5 py-0.5 text-prod-ink">
+            ?preview=1&amp;cal=nazwa&amp;calPrefix=
+          </code>
         </div>
       </Show>
 
@@ -396,10 +447,11 @@ function BookingCalendar(props: BookingCalendarProps) {
 }
 
 const mount: IslandModule['mount'] = (el) => {
-  const username = el.dataset.username ?? 'terapiaspokojnie';
+  const username = el.dataset.username ?? 'terapia-spokojnie';
   const origin = el.dataset.origin ?? 'https://cal.com';
   const embedOrigin = el.dataset.embedOrigin ?? 'https://app.cal.com';
   const enabled = el.dataset.enabled === 'true';
+  const environments = JSON.parse(el.dataset.environments ?? '{}') as BookingEnvironments;
   const events = JSON.parse(el.dataset.events ?? '[]') as BookingEventType[];
 
   el.replaceChildren();
@@ -410,6 +462,7 @@ const mount: IslandModule['mount'] = (el) => {
         origin={origin}
         embedOrigin={embedOrigin}
         enabled={enabled}
+        environments={environments}
         events={events}
       />
     ),

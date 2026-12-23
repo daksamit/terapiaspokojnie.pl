@@ -53,6 +53,7 @@ const questionPlaceholder =
         data-origin={BOOKING.origin}
         data-embed-origin={BOOKING.embedOrigin}
         data-enabled={bookingEnabled ? 'true' : 'false'}
+        data-environments={JSON.stringify(BOOKING.environments)}
         data-events={JSON.stringify(BOOKING.eventTypes)}
       >
         {/* Statyczny fallback bez JS: ta sama siatka kart i klasy jak w src/islands/BookingCalendar.tsx */}

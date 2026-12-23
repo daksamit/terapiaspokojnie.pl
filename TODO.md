@@ -43,6 +43,7 @@ Kroki wyłącznie dla właściciela. Agent nie wykonuje żadnego z nich, chyba �
 ### Etap 2 — Przeniesienie DNS do Cloudflare (najpierw poczta, strona nadal na Hostingerze)
 
 - [ ] Dodać strefę `terapiaspokojnie.pl` w Cloudflare.
+- [ ] Skonfigurować pocztę `kontakt@terapiaspokojnie.pl` w Cloudflare (panel strefy: https://dash.cloudflare.com/?to=/:account/terapiaspokojnie.pl – Email Routing / rekordy pocztowe DNS).
 - [ ] Odtworzyć **każdy** rekord DNS z Hostinger hPanel: MX (`mx1`/`mx2.hostinger.com`), SPF, DKIM, DMARC, `autoconfig`/`autodiscover`, CAA (wszystkie rekordy pocztowe jako **DNS only / szara chmurka**). Usunąć wpis `builder-mail` z SPF.
 - [ ] Obniżyć wartości TTL (jeśli panel pozwala) i odczekać na propagację.
 - [ ] **Po zakończeniu transferu do Hostido:** zmienić serwery nazw (nameservers) w panelu **Hostido.pl** na przydzielone przez Cloudflare.

@@ -55,23 +55,59 @@ export interface BookingEventType {
   badge?: string;
 }
 
+export interface BookingTarget {
+  /** Publiczny identyfikator konta w Cal.com (np. `terapia-spokojnie`). */
+  username: string;
+  /** Opcjonalny prefiks slugów (np. `test-` dla ukrytych wydarzeń testowych na stagingu). */
+  slugPrefix: string;
+}
+
+export type BookingEnvironment = 'production' | 'staging' | 'local';
+
+const DEFAULT_CAL_USERNAME = 'terapia-spokojnie';
+
+// Opcjonalne nadpisanie konta lokalnego z nieśledzonego w gicie `.env.local` (wyłącznie w `dev`, nigdy w `dist/`).
+const localCalUsername = import.meta.env.DEV
+  ? (import.meta.env.PUBLIC_CAL_USERNAME_LOCAL as string | undefined)?.trim() || undefined
+  : undefined;
+const localCalSlugPrefix = import.meta.env.DEV
+  ? (import.meta.env.PUBLIC_CAL_SLUG_PREFIX_LOCAL as string | undefined)?.trim()
+  : undefined;
+
 /**
  * Konfiguracja samodzielnej rezerwacji terminów w Cal.com (darmowy plan Individual).
  *
- * TODO(właściciel): po założeniu konta na https://cal.com i utworzeniu 5 typów spotkań
- * zsynchronizowanych z Google Calendar + Google Meet:
- * 1. Wpisz swój publiczny identyfikator w `username` (np. `terapiaspokojnie` lub `katarzyna-koziol`).
- * 2. Upewnij się, że slugi w `eventTypes` odpowiadają adresom w Cal.com.
- * 3. Zmień `enabled: true`, aby strona automatycznie włączyła kalendarz i nowe CTA bez trybu `?preview=1`.
+ * Opcja A – jedno konto Cal.com (`terapia-spokojnie`) z rozdzieleniem kalendarzy:
+ * - produkcja (`terapiaspokojnie.pl`): slugi podstawowe → kalendarz `terapiaspokojnie.pl`
+ * - staging (`spokojnie.pages.dev` / `*.spokojnie.pages.dev`): ukryte slugi `test-*` → kalendarz `terapia-spokojnie-TEST`
+ * - lokalnie (`localhost` / `*.localhost` / `[::1]`): `PUBLIC_CAL_USERNAME_LOCAL` z `.env.local`
+ *   (tylko w `dev`), domyślnie `terapia-spokojnie` + prefiks `test-`.
  *
- * Nigdy nie wpisuj tu numeru konta bankowego ani numeru BLIK (repozytorium jest publiczne):
- * instrukcje płatności trzymaj w prywatnym e-mailu potwierdzającym w Cal.com.
+ * TODO(właściciel): po przetestowaniu w `?preview=1` na local i `spokojnie.pages.dev`
+ * zmień `enabled: true`, aby strona automatycznie włączyła kalendarz i nowe CTA dla wszystkich.
+ *
+ * Nigdy nie wpisuj tu prywatnych adresów Gmail, numeru konta bankowego ani numeru BLIK
+ * (repozytorium jest publiczne): instrukcje płatności trzymaj w prywatnym e-mailu potwierdzającym w Cal.com.
  */
 export const BOOKING = {
   enabled: false,
   origin: 'https://cal.com',
   embedOrigin: 'https://app.cal.com',
-  username: 'terapiaspokojnie',
+  username: DEFAULT_CAL_USERNAME,
+  environments: {
+    production: {
+      username: DEFAULT_CAL_USERNAME,
+      slugPrefix: '',
+    },
+    staging: {
+      username: DEFAULT_CAL_USERNAME,
+      slugPrefix: 'test-',
+    },
+    local: {
+      username: localCalUsername ?? DEFAULT_CAL_USERNAME,
+      slugPrefix: localCalSlugPrefix ?? (localCalUsername ? '' : 'test-'),
+    },
+  } satisfies Record<BookingEnvironment, BookingTarget>,
   eventTypes: [
     {
       slug: 'spotkanie-wstepne',
